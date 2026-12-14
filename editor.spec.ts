@@ -61,15 +61,22 @@ test("English and GitHub", async ({ page }) => {
     "href",
     "https://github.com/obolseiro",
   );
-  if (process.env.SCREENSHOTS)
-    await page.screenshot({ path: "docs/editor.jpg", quality: 91 });
+  async function capture(name: string) {
+    if (!process.env.SCREENSHOTS) return;
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: "docs/" + name + ".jpg", quality: 91 });
+  }
+  await page.getByTitle("Damasco").click();
+  await capture("editor-pt");
   await page.getByText("English").click();
   await page.reload();
   await expect(page.getByText("Download PNG")).toBeVisible();
+  await page.getByTitle("Apricot").click();
+  await capture("editor");
   await page.getByText("Night", { exact: true }).click();
   await page.getByTitle("Amethyst").click();
-  if (process.env.SCREENSHOTS)
-    await page.screenshot({ path: "docs/night.jpg", quality: 91 });
+  await capture("night");
   await page.locator(".toolbar button").first().click();
   await page.getByText("Banner").click();
   await page.waitForTimeout(350);
@@ -77,4 +84,21 @@ test("English and GitHub", async ({ page }) => {
     await page.locator("dialog").screenshot({ path: "docs/size.png" });
   await page.getByText("Apply").click();
   await expect(page.locator(".toolbar")).toContainText("1500 × 500");
+});
+test("luz ambiente acompanha a prévia e o histórico", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const light = () =>
+    page.evaluate(() =>
+      getComputedStyle(document.body).getPropertyValue("--glow"),
+    );
+  await page.getByTitle("Damasco").click();
+  const warm = await light();
+  const [r, g, b] = warm.match(/\d+/g)!.map(Number);
+  expect(r).toBeGreaterThan(g);
+  expect(g).toBeGreaterThan(b);
+  await page.getByTitle("Hortênsia").click();
+  expect(await light()).not.toBe(warm);
+  await page.getByTitle("Desfazer").click();
+  expect(await light()).toBe(warm);
 });

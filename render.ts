@@ -28,11 +28,34 @@ export const initial = {
 };
 export type Art = typeof initial;
 
+function ambientLight({ data, width, height }: ImageData) {
+  const channels = [0, 0, 0];
+  let total = 0;
+  for (let y = 0; y < height; y += 12) {
+    for (let x = 0; x < width; x += 12) {
+      const weight = 1 + 5 * (1 - x / width) * (y / height);
+      const offset = 4 * (y * width + x);
+      for (let c = 0; c < 3; c++) channels[c] += data[offset + c] * weight;
+      total += weight;
+    }
+  }
+  const peak = Math.max(...channels);
+  const spread = Math.max(42 * total, peak - Math.min(...channels));
+  return (
+    "rgb(" +
+    channels
+      .map((value) => Math.round(251 - (32 * (peak - value)) / spread))
+      .join(" ") +
+    ")"
+  );
+}
+
 export function paint(
   canvas: HTMLCanvasElement,
   art: Art,
   w: number,
   h: number,
+  onLight?: (color: string) => void,
 ) {
   const { colors, grain, flow, soft, seed } = art;
   const rgb = colors.map((hex) =>
@@ -96,6 +119,7 @@ export function paint(
       data.data[p++] = c / sum;
       data.data[p++] = 255;
     }
+  onLight?.(ambientLight(data));
   ctx.putImageData(data, 0, 0);
   canvas.width = w;
   canvas.height = h;

@@ -1,14 +1,14 @@
-# GDPR
+# GDPR · Gradient editor
 
-**Gradientes, Distorção, Paletas e Ruído** · [English](docs/README.en.md) · [Como contribuir](CONTRIBUTING.md)
+**English** · [Português (Brasil)](docs/README.pt-BR.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/obolseiro/GDPR/issues/new)
 
-Crie fundos granulados para banners, capas e wallpapers. Escolha uma das 18 paletas, ajuste cinco cores e baixe um PNG no tamanho que quiser. O navegador faz toda a renderização com Canvas 2D. Nenhuma imagem é enviada a um servidor.
+Create grainy wallpapers, banners and covers in your browser. Start with one of **18 palettes**, edit five colors and export a PNG at the exact size you need. Canvas 2D renders everything locally, so your artwork stays on your device.
 
-![Editor em português com a paleta Orvalho](docs/editor.jpg)
+![GDPR in English with the Apricot palette and a warm glow below the preview](docs/editor.jpg)
 
-## Rode no seu computador
+## Run locally
 
-Use Git, Node.js 22.12 ou superior e npm.
+Install Git, Node.js 22.12 or later and npm. Then run these commands in a terminal.
 
 ```sh
 git clone https://github.com/obolseiro/GDPR.git
@@ -17,53 +17,60 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço exibido pelo Vite, normalmente [localhost:5173](http://localhost:5173). O editor começa em português. Clique em **English** no rodapé para mudar o idioma. O navegador guarda essa preferência. Baixe a imagem antes de recarregar a página, pois o desenho e o histórico ficam apenas na sessão do editor.
+Open the URL printed by Vite, usually [localhost:5173](http://localhost:5173). The editor starts in Portuguese. Click **English** in the footer to switch languages. The browser remembers your language, but reloading resets the artwork and undo history. Download your image before leaving.
 
-## Seu primeiro banner
+## Make your first banner
 
-1. Mantenha **Suaves → Orvalho** para começar com azul e verde. Clique em qualquer uma das cinco amostras para editar uma cor.
-2. Experimente **38% de ruído**, **64% de suavidade** e **55% de distorção**. Reduza o ruído a zero para comparar a versão lisa com a granulada.
-3. Clique nas dimensões abaixo da prévia. Selecione **Banner**, confira a proporção 3:1 e clique em **Aplicar**.
-4. Clique em **Baixar PNG** para salvar `gdpr-1500x500.png`.
+1. Select **Soft → Apricot** to recreate the warm palette above. Click any of the five swatches to change its color.
+2. Start with **Noise 38%**, **Softness 64%** and **Distortion 55%**. Set noise to zero for a smooth surface, then bring it back until you like the texture.
+3. Click the dimensions below the preview. Select **Banner**, check the 3:1 ratio and click **Apply**.
+4. Click **Download PNG** to save `gdpr-1500x500.png`.
 
 <details>
-<summary>Ver os formatos disponíveis e os campos de tamanho</summary>
+<summary>See all six presets and custom size controls</summary>
 
-![Janela de dimensões com o formato Banner selecionado](docs/size.png)
+![Image size dialog with the 1500 × 500 banner selected](docs/size.png)
 
-Cada lado aceita um número inteiro de 1 a 6000 px. Use as setas entre os campos para inverter largura e altura. A prévia usa até 1700 px no lado maior para manter a edição leve. A exportação renderiza de novo nas dimensões escolhidas, por isso o grão pode parecer diferente em escala real. Imagens grandes exigem mais memória.
+Enter whole numbers from 1 to 6000 pixels per side. Use the arrows between the fields to swap width and height. The preview is capped at 1700 pixels on its longest side. Export renders at the requested resolution, so grain can look different at full size. Large images need more browser memory.
 
 </details>
 
-## O que muda a cada clique?
+## Explore variations
 
-| Quero… | Ação |
+| Goal | Control |
 | --- | --- |
-| Manter o desenho e trocar os tons | **Sortear** percorre as seis paletas da coleção sem repetir até esgotá-las. |
-| Usar as mesmas cores em outras posições | Clique nas setas ao lado de **Sortear**. |
-| Explorar outra composição | **Aleatório** troca paleta, orientação e distorção. Mantém ruído e suavidade. |
-| Ver o resultado sem os controles | Use o ícone de ampliar abaixo da prévia. Saia com Esc. |
-| Voltar ao ponto de partida | Use a seta circular no topo. O tamanho escolhido é preservado. |
+| Keep the shape and try another palette | **New colors** cycles through the six palettes in the current collection before repeating. |
+| Move the same colors around | Click the shuffle icon next to **New colors**. |
+| Try another composition | **Randomize** changes the palette, orientation and distortion while keeping noise and softness. |
+| Inspect the artwork | Click the expand icon below the preview. Press **Esc** to return. |
+| Restore the original gradient | Click the circular arrow in the header. Your chosen dimensions stay in place. |
 
-Para um fundo escuro, escolha **Noturnas → Ametista**. Abaixo está o mesmo editor em inglês.
+### Ambient light
 
-![Paleta Ametista na interface em inglês](docs/night.jpg)
+Switch from **Soft → Apricot** to **Night → Amethyst** and watch the lower-left corner shift from peach to violet. The editor samples the rendered gradient, giving more weight to colors near that corner. The glow follows custom colors and undo history, stays out of exported images and changes instantly when reduced motion is enabled.
 
-| Atalho | Ação |
+![Amethyst gradient with a violet glow in the lower-left corner](docs/night.jpg)
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
 | --- | --- |
-| Espaço | Gerar outra composição com o foco fora de campos e botões |
-| ⌘ / Ctrl + Z | Desfazer |
-| ⌘ / Ctrl + Shift + Z | Refazer |
-| Esc | Fechar a janela de tamanho ou a prévia ampliada |
+| Space | Randomize when focus is outside buttons and input fields |
+| Cmd / Ctrl + Z | Undo |
+| Cmd / Ctrl + Shift + Z | Redo |
+| Esc | Close the size dialog or expanded preview |
 
-## Desenvolvimento
+## Development
 
-O projeto usa React, TypeScript e Vite. A interface e os textos ficam em [main.tsx](main.tsx), a geração de cores e textura em [render.ts](render.ts) e o layout em [style.css](style.css).
+GDPR stands for *Gradientes, Distorção, Paletas e Ruído*. The project uses React, TypeScript and Vite. Start with [main.tsx](main.tsx) for editor state and translations, [render.ts](render.ts) for palette data, gradient rendering and ambient light, and [style.css](style.css) for layout and motion.
 
-- `npm run build` verifica os tipos e gera a versão estática em `dist/`.
-- `npm run preview` serve o último build localmente.
-- `npx playwright install chromium` instala o navegador de teste. Depois, rode `npm test`.
+| Command | Purpose |
+| --- | --- |
+| `npm run build` | Type-check and build the static site in `dist/` |
+| `npm run preview` | Serve the latest production build locally |
+| `npx playwright install chromium` | Install the test browser once |
+| `npm test` | Run the [Playwright suite](editor.spec.ts) |
 
-Quer corrigir um bug ou propor uma paleta? Consulte o [guia de contribuição](CONTRIBUTING.md) ou [abra uma issue](https://github.com/obolseiro/GDPR/issues/new).
+Have a palette idea or a fix? Follow the [contribution guide](CONTRIBUTING.md) to set up a fork, test your changes and open a pull request.
 
-Criado por [@obolseiro](https://github.com/obolseiro). Referências de cor · [Catppuccin](https://catppuccin.com/palette/) e [Nord](https://www.nordtheme.com/docs/colors-and-palettes/).
+Created by [@obolseiro](https://github.com/obolseiro) · Color references include [Catppuccin](https://catppuccin.com/palette/) and [Nord](https://www.nordtheme.com/docs/colors-and-palettes/).

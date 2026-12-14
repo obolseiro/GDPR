@@ -128,6 +128,7 @@ function App() {
       art,
       Math.max(1, Math.round(w * scale)),
       Math.max(1, Math.round(h * scale)),
+      (color) => document.body.style.setProperty("--glow", color),
     );
   }, [art, w, h]);
   useEffect(() => {

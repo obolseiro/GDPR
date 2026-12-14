@@ -1,26 +1,29 @@
-# Como contribuir
+# Contributing to GDPR
 
-[English summary](docs/README.en.md#contribute) · [Voltar ao README](README.md)
+[Português (Brasil)](docs/CONTRIBUTING.pt-BR.md) · [Back to the README](README.md)
 
-Para relatar um problema, [abra uma issue](https://github.com/obolseiro/GDPR/issues/new). Inclua navegador, sistema, passos para reproduzir, resultado esperado e resultado observado. Se o problema estiver na imagem, informe também a paleta, os ajustes e o tamanho exportado.
+To [report a bug](https://github.com/obolseiro/GDPR/issues/new), include your browser, operating system, steps to reproduce, expected result and actual result. For rendering issues, include the palette, slider values and export dimensions.
 
-## Da ideia ao pull request
+## Set up a fork
 
-1. Faça um [fork do projeto](https://github.com/obolseiro/GDPR/fork). Nos comandos abaixo, substitua SEU-USUARIO pelo seu login.
-2. Prepare a cópia local com Node.js 22.12 ou superior.
+[Fork the repository](https://github.com/obolseiro/GDPR/fork), install Node.js 22.12 or later and replace YOUR-USERNAME below with your GitHub login.
 
 ```sh
-git clone https://github.com/SEU-USUARIO/GDPR.git
+git clone https://github.com/YOUR-USERNAME/GDPR.git
 cd GDPR
 git remote add upstream https://github.com/obolseiro/GDPR.git
-git switch -c feat/minha-melhoria
+git switch -c feat/my-change
 npm ci
 npm run dev
 ```
 
-3. Faça uma mudança por vez. Para alterar uma paleta, edite os cinco valores hexadecimais em `render.ts` e os nomes correspondentes em `ptNames` e `enNames` em `main.tsx`. A interface agrupa as cores em blocos de seis paletas. Se mudar essa quantidade, ajuste a navegação e os testes juntos.
-4. Confira os dois idiomas, o uso pelo teclado, a tela de celular e a exportação. Adicione um cenário em `editor.spec.ts` para cobrir o comportamento novo.
-5. Em outro terminal, execute as verificações na raiz do projeto.
+## Make and verify your change
+
+- Keep interface copy and documentation in sync across English and Brazilian Portuguese.
+- To replace a palette, edit its five hex values in `render.ts` and the matching entries in `ptNames` and `enNames` in `main.tsx`. Collections currently contain six palettes each. Update navigation and tests together if that changes.
+- Check both languages, keyboard navigation, mobile layout and PNG export. Add a regression case to `editor.spec.ts` for new behavior.
+
+In another terminal, run these commands from the project root.
 
 ```sh
 npx playwright install chromium
@@ -28,15 +31,17 @@ npm run build
 npm test
 ```
 
-Os testes usam a porta 5173. Se ela já estiver ativa, confirme que pertence a este projeto. Para atualizar as três imagens do README no macOS ou Linux, execute `SCREENSHOTS=1 npm test` e confira os arquivos em `docs/`.
+Playwright starts Vite or reuses the server on port 5173. Make sure any existing server on that port belongs to this project. To refresh the four documentation images on macOS or Linux, run `SCREENSHOTS=1 npm test` and review the files in `docs/`.
 
-6. Revise os arquivos antes de enviar. Inclua arquivos novos com `git add caminho/do/arquivo`.
+## Open a pull request
+
+Review the diff and stage new files explicitly with `git add path/to/file`.
 
 ```sh
 git add -p
 git diff --cached
-git commit -m "Descreva a mudança"
+git commit -m "Describe the change"
 git push -u origin HEAD
 ```
 
-7. Abra um pull request do seu fork para `obolseiro/GDPR` na branch `main`. Explique o problema, a solução e como testar. Para mudanças de interface, inclua capturas de antes e depois e vincule a issue relacionada.
+Open a pull request from your branch to `obolseiro/GDPR` on `main`. Explain the problem, the change and how to verify it. Link related issues and include before-and-after screenshots for visual changes.

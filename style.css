@@ -319,7 +319,7 @@ kbd {
 }
 body {
   background:
-    radial-gradient(ellipse at 4% 100%, #e6eff5, transparent 60%),
+    radial-gradient(ellipse at 4% 100%, var(--glow), transparent 60%),
     linear-gradient(120deg, #f6f7fa, #eeedf5);
   min-height: 100dvh;
   color: #1d1d1f;
@@ -706,5 +706,15 @@ footer svg {
   }
   header button {
     padding: 5px;
+  }
+}
+@property --glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #e6eff5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition: --glow 550ms ease-in-out;
   }
 }

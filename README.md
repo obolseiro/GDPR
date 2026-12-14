@@ -1,6 +1,6 @@
 # GDPR · Gradient editor
 
-**English** · [Português (Brasil)](docs/README.pt-BR.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/obolseiro/GDPR/issues/new)
+[Open the editor](https://obolseiro.github.io/GDPR/) · **English** · [Português (Brasil)](docs/README.pt-BR.md) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/obolseiro/GDPR/issues/new)
 
 Create grainy wallpapers, banners and covers in your browser. Start with one of **18 palettes**, edit five colors and export a PNG at the exact size you need. Canvas 2D renders everything locally, so your artwork stays on your device.
 

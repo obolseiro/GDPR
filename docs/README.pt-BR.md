@@ -1,6 +1,6 @@
 # GDPR
 
-**Gradientes, Distorção, Paletas e Ruído** · [English](../README.md) · [Como contribuir](CONTRIBUTING.pt-BR.md)
+[Abrir o editor](https://obolseiro.github.io/GDPR/) · **Gradientes, Distorção, Paletas e Ruído** · [English](../README.md) · [Como contribuir](CONTRIBUTING.pt-BR.md)
 
 Crie fundos granulados para banners, capas e wallpapers. Escolha uma das 18 paletas, ajuste cinco cores e baixe um PNG no tamanho que quiser. O navegador faz toda a renderização com Canvas 2D. Nenhuma imagem é enviada a um servidor.
 

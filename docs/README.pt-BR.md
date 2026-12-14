@@ -1,25 +1,22 @@
 # GDPR
 
-[Abrir o editor](https://obolseiro.github.io/GDPR/) · **Gradientes, Distorção, Paletas e Ruído** · [English](../README.md) · [Como contribuir](CONTRIBUTING.pt-BR.md)
+[Abrir o editor](https://obolseiro.github.io/GDPR/) · **Gradientes, Distorção, Paletas e Ruído** · [English](../README.md) · [Todos os recursos](FEATURES.pt-BR.md) · [Como contribuir](CONTRIBUTING.pt-BR.md)
 
-Crie fundos granulados para banners, capas e wallpapers. Escolha uma das 18 paletas, ajuste cinco cores e baixe um PNG no tamanho que quiser. O navegador faz toda a renderização com Canvas 2D. Nenhuma imagem é enviada a um servidor.
+Crie gradientes estáticos ou animados no navegador. **Extraia cinco cores de uma foto**, trave as suas favoritas e gere **seis variações** de uma vez. Baixe a arte ou envie um link para outra pessoa editar uma cópia. É grátis e dispensa cadastro.
 
 ![Editor em português com a paleta Damasco](editor-pt.jpg)
 
-A luz no canto inferior esquerdo acompanha as cores da prévia. Experimente alternar entre **Damasco** e **Ametista** ou editar uma cor. O brilho muda suavemente e fica fora do PNG. Se você usa a preferência de movimento reduzido do sistema, a troca é imediata.
+Cada canto da interface acompanha as cores da região correspondente da prévia. Experimente alternar entre **Damasco** e **Ametista** ou editar uma cor. O brilho muda suavemente e fica fora do PNG. Se você usa a preferência de movimento reduzido do sistema, a troca é imediata.
 
-## Rode no seu computador
+## Galeria
 
-Use Git, Node.js 22.12 ou superior e npm.
+Clique em uma miniatura para abrir o desenho no GDPR. Experimente arrastá-lo, mudar o ruído ou tocar em **Animar**. Se quiser guardar a composição atual, salve-a no coração antes de abrir um exemplo.
 
-```sh
-git clone https://github.com/obolseiro/GDPR.git
-cd GDPR
-npm ci
-npm run dev
-```
-
-Abra o endereço exibido pelo Vite, normalmente [localhost:5173](http://localhost:5173). O editor começa em português. Clique em **English** no rodapé para mudar o idioma. O navegador guarda essa preferência. Baixe a imagem antes de recarregar a página, pois o desenho e o histórico ficam apenas na sessão do editor.
+| [![Orgânico](styles/0.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNmM2VlZTMiLCIjYjVkMGRmIiwiIzU5OWVhOCIsIiM4YmI4YTEiLCIjZGNlMWJkIl0sImNvbGxlY3Rpb24iOjAsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLCJzdHlsZSI6MCwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Aurora](styles/1.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNjY2RmZmYiLCIjNmRhNWVmIiwiIzIwMjk3NiIsIiM0MTY2Y2UiLCIjOTllZmU3Il0sImNvbGxlY3Rpb24iOjEsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoxLjQsInN0eWxlIjoxLCJ4IjowLCJ5IjowLCJhbmdsZSI6MzIsImdyYWluU2l6ZSI6MSwidGV4dHVyZSI6MH0sInNpemUiOlsxOTIwLDEwODBdfQ==) | [![Malha](styles/2.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNmZmYzZTYiLCIjZjQ5YWMwIiwiI2E2NDM4MSIsIiNmZTk1ODgiLCIjZmZkM2FkIl0sImNvbGxlY3Rpb24iOjEsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLjYsInN0eWxlIjoyLCJ4IjowLCJ5IjowLCJhbmdsZSI6MzIsImdyYWluU2l6ZSI6MSwidGV4dHVyZSI6MH0sInNpemUiOlsxOTIwLDEwODBdfQ==) | [![Seda](styles/3.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNmNGRjZmYiLCIjOTI5ZGVhIiwiIzU3NDhhZCIsIiNjOTk3ZWQiLCIjZmZiYWNiIl0sImNvbGxlY3Rpb24iOjEsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoxLjgsInN0eWxlIjozLCJ4IjowLCJ5IjowLCJhbmdsZSI6MzIsImdyYWluU2l6ZSI6MSwidGV4dHVyZSI6MH0sInNpemUiOlsxOTIwLDEwODBdfQ==) |
+| :---: | :---: | :---: | :---: |
+| Orgânico | Aurora | Malha | Seda |
+| [![Líquido](styles/4.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNmZmYxYzkiLCIjZmZhNjg4IiwiI2Q4NTI2MSIsIiNmNTg5NTIiLCIjZmZkODliIl0sImNvbGxlY3Rpb24iOjEsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoyLCJzdHlsZSI6NCwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Floração](styles/5.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNjYmE2ZjciLCIjODE1NGEwIiwiIzFlMWUyZSIsIiM0MzMzNjgiLCIjZjVjMmU3Il0sImNvbGxlY3Rpb24iOjIsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoxLCJzdHlsZSI6NSwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Linear](styles/6.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiM5MGFhZmEiLCIjNDA0Y2IyIiwiIzEwMTUyZCIsIiMyMjI2NjIiLCIjNzg4NGVkIl0sImNvbGxlY3Rpb24iOjIsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLCJzdHlsZSI6NiwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Radial](styles/7.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNlZGY0ZTciLCIjYTZlM2QxIiwiIzVhOWU5MCIsIiNhNmNkYTYiLCIjZjRlYmM0Il0sImNvbGxlY3Rpb24iOjAsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLjEsInN0eWxlIjo3LCJ4IjowLCJ5IjowLCJhbmdsZSI6MzIsImdyYWluU2l6ZSI6MSwidGV4dHVyZSI6MH0sInNpemUiOlsxOTIwLDEwODBdfQ==) |
+| Líquido | Floração | Linear | Radial |
 
 ## Seu primeiro banner
 
@@ -53,18 +50,49 @@ Para um fundo escuro, escolha **Noturnas → Ametista**. Abaixo está o mesmo ed
 
 | Atalho | Ação |
 | --- | --- |
+| ⌘ / Ctrl + K | Buscar ferramentas |
 | Espaço | Gerar outra composição com o foco fora de campos e botões |
 | ⌘ / Ctrl + Z | Desfazer |
 | ⌘ / Ctrl + Shift + Z | Refazer |
 | Esc | Fechar a janela de tamanho ou a prévia ampliada |
 
+## Ferramentas criativas
+
+Pressione **⌘ K** ou **Ctrl K** ou clique em **⌘** para buscar comandos e escolher entre os temas do sistema, claro ou escuro.
+
+- **Estilo** oferece Orgânico, Aurora, Malha, Seda, Líquido, Floração, Linear e Radial. Arraste a arte para movê-la e dê um duplo clique para centralizar. O estilo Linear inclui controle de ângulo.
+- **Variações** cria seis composições relacionadas. O coração salva o desenho e as dimensões na **Biblioteca**, onde também fica o histórico da sessão.
+- **Harmonia de cores** usa a amostra central para criar combinações análogas, complementares ou monocromáticas. Trave cores antes de embaralhar ou extrair uma paleta de uma imagem local.
+- **Ajustes avançados** permite escolher o tamanho e o tipo de grão. Edite uma porcentagem diretamente ou dê um duplo clique no controle deslizante para restaurar o valor inicial.
+- **Simular uso** mostra seis contextos. A exportação inclui só a arte, sem a moldura.
+- **Compartilhar link** coloca a composição e as dimensões na URL. O destinatário precisa ter acesso ao endereço do editor. Um link de localhost só funciona onde o editor estiver rodando nesse endereço.
+
+## Animação e exportação
+
+Clique em Animar para ver um loop. A seta ao lado de **Baixar PNG** permite copiar a imagem, exportar JPEG ou WebP com qualidade ajustável ou gravar seis segundos de vídeo. O vídeo tem 960 px no lado maior e usa WebM ou MP4 conforme o navegador. Mantenha a aba ativa durante a gravação. As imagens estáticas usam a composição base e as dimensões selecionadas.
+
+A cópia da imagem requer HTTPS ou localhost e pode exigir permissão do navegador.
+
+## Rode no seu computador
+
+Use Git, Node.js 22.12 ou superior e npm.
+
+```sh
+git clone https://github.com/obolseiro/GDPR.git
+cd GDPR
+npm ci
+npm run dev
+```
+
+Abra o endereço exibido pelo Vite, normalmente [localhost:5173](http://localhost:5173). O editor começa em português. Clique em **English** no rodapé para mudar o idioma. O navegador guarda o idioma, o tema, a última criação e os favoritos neste dispositivo. O histórico é reiniciado ao recarregar.
+
 ## Desenvolvimento
 
-O projeto usa React, TypeScript e Vite. A interface e os textos ficam em [main.tsx](../main.tsx), a geração de cores e textura em [render.ts](../render.ts) e o layout em [style.css](../style.css).
+O projeto usa React, TypeScript e Vite. A interface e os textos ficam em [main.tsx](../main.tsx), a geração de cores e textura em [render.ts](../render.ts), a extração de cores, o compartilhamento e a exportação em [studio.ts](../studio.ts) e o layout em [style.css](../style.css).
 
 - `npm run build` verifica os tipos e gera a versão estática em `dist/`.
 - `npm run preview` serve o último build localmente.
-- `npx playwright install chromium` instala o navegador de teste. Depois, rode `npm test`.
+- `npx playwright install chromium` instala o navegador de teste. Depois, rode `npm test` para testar o [editor](../editor.spec.ts) e as [ferramentas criativas](../studio.spec.ts).
 
 Quer corrigir um bug ou propor uma paleta? Consulte o [guia de contribuição](CONTRIBUTING.pt-BR.md) ou [abra uma issue](https://github.com/obolseiro/GDPR/issues/new).
 

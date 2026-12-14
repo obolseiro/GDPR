@@ -19,9 +19,9 @@ npm run dev
 
 ## Make and verify your change
 
-- Keep interface copy and documentation in sync across English and Brazilian Portuguese.
+- Keep both READMEs and the [English](FEATURES.md) and [Portuguese](docs/FEATURES.pt-BR.md) feature guides in sync.
 - To replace a palette, edit its five hex values in `render.ts` and the matching entries in `ptNames` and `enNames` in `main.tsx`. Collections currently contain six palettes each. Update navigation and tests together if that changes.
-- Check both languages, keyboard navigation, mobile layout and PNG export. Add a regression case to `editor.spec.ts` for new behavior.
+- Check both languages, keyboard navigation, mobile layout and PNG export. Add a regression case to `editor.spec.ts` or `studio.spec.ts` for new behavior.
 
 In another terminal, run these commands from the project root.
 
@@ -31,7 +31,7 @@ npm run build
 npm test
 ```
 
-Playwright starts Vite or reuses the server on port 5173. Make sure any existing server on that port belongs to this project. To refresh the four documentation images on macOS or Linux, run `SCREENSHOTS=1 npm test` and review the files in `docs/`.
+Playwright starts Vite or reuses the server on port 5173. Make sure any existing server on that port belongs to this project. To refresh the four editor screenshots on macOS or Linux, run `SCREENSHOTS=1 npm test` and review the files in `docs/`.
 
 ## Open a pull request
 

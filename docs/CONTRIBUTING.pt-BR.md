@@ -19,7 +19,7 @@ npm run dev
 ```
 
 3. Faça uma mudança por vez. Para alterar uma paleta, edite os cinco valores hexadecimais em `render.ts` e os nomes correspondentes em `ptNames` e `enNames` em `main.tsx`. A interface agrupa as cores em blocos de seis paletas. Se mudar essa quantidade, ajuste a navegação e os testes juntos.
-4. Confira os dois idiomas, o uso pelo teclado, a tela de celular e a exportação. Adicione um cenário em `editor.spec.ts` para cobrir o comportamento novo.
+4. Confira os dois idiomas, o uso pelo teclado, a tela de celular e a exportação. Adicione um cenário em `editor.spec.ts` ou `studio.spec.ts`. Atualize os dois READMEs e os guias de recursos em [português](FEATURES.pt-BR.md) e [inglês](../FEATURES.md).
 5. Em outro terminal, execute as verificações na raiz do projeto.
 
 ```sh
@@ -28,7 +28,7 @@ npm run build
 npm test
 ```
 
-Os testes usam a porta 5173. Se ela já estiver ativa, confirme que pertence a este projeto. Para atualizar as quatro imagens do README no macOS ou Linux, execute `SCREENSHOTS=1 npm test` e confira os arquivos em `docs/`.
+Os testes usam a porta 5173. Se ela já estiver ativa, confirme que pertence a este projeto. Para atualizar as quatro capturas do editor no macOS ou Linux, execute `SCREENSHOTS=1 npm test` e confira os arquivos em `docs/`.
 
 6. Revise os arquivos antes de enviar. Inclua arquivos novos com `git add caminho/do/arquivo`.
 

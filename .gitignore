@@ -4,3 +4,6 @@ test-results/
 .DS_Store
 .env*
 playwright-report/
+
+/GDPR.mp4
+/promo/

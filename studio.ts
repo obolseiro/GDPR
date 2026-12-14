@@ -1,0 +1,238 @@
+import { initial, paint, palettes, type Art } from "./render";
+export type Scene = { art: Art; size: number[] };
+export function restore(raw: string | null): Scene | null {
+  try {
+    const { art, size } = JSON.parse(raw || "null");
+    if (
+      !Array.isArray(size) ||
+      size.length !== 2 ||
+      !size.every((v) => Number.isInteger(v) && v >= 1 && v <= 6000)
+    )
+      return null;
+    if (
+      !Array.isArray(art.colors) ||
+      art.colors.length !== 5 ||
+      !art.colors.every(
+        (v: unknown) => typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v),
+      )
+    )
+      return null;
+    const clean = {
+      ...initial,
+      colors:
+        palettes.find((p) => p.join() === art.colors.join()) || art.colors,
+    } as Art;
+    for (const key of Object.keys(initial) as (keyof Art)[]) {
+      if (key === "colors") continue;
+      const val = art[key];
+      if (!Number.isFinite(val)) return null;
+      clean[key] = val;
+    }
+    const {
+      style,
+      collection,
+      texture,
+      grainSize,
+      x,
+      y,
+      grain,
+      soft,
+      flow,
+      angle,
+      seed,
+    } = clean;
+    if (
+      ![style, collection, texture, grainSize].every(Number.isInteger) ||
+      style < 0 ||
+      style > 7 ||
+      collection < 0 ||
+      collection > 2 ||
+      texture < 0 ||
+      texture > 2 ||
+      grainSize < 1 ||
+      grainSize > 5 ||
+      Math.abs(x) > 0.5 ||
+      Math.abs(y) > 0.5 ||
+      ![grain, soft, flow].every((v) => v >= 0 && v <= 100) ||
+      angle < 0 ||
+      angle > 360 ||
+      Math.abs(seed) > 1000
+    )
+      return null;
+    return { art: clean, size };
+  } catch {
+    return null;
+  }
+}
+export function load() {
+  let shared = null;
+  try {
+    if (location.hash.startsWith("#g="))
+      shared = restore(atob(location.hash.slice(3)));
+  } catch {}
+  return (
+    shared ||
+    restore(localStorage.getItem("gdpr-last")) || {
+      art: initial,
+      size: [1800, 1200],
+    }
+  );
+}
+export function frame(art: Art, phase: number): Art {
+  return {
+    ...art,
+    seed: art.seed + 0.35 * Math.sin(phase),
+    x: art.x + 0.1 * Math.sin(phase),
+    y: art.y + 0.065 * (1 - Math.cos(phase)),
+    angle: art.angle + 18 * Math.sin(phase),
+  };
+}
+export function harmony(hex: string, kind: number) {
+  const [r, g, b] = [1, 3, 5].map(
+    (i) => parseInt(hex.slice(i, i + 2), 16) / 255,
+  );
+  const hi = Math.max(r, g, b),
+    lo = Math.min(r, g, b),
+    delta = hi - lo;
+  const hue = delta
+    ? 60 *
+      (hi === r
+        ? (g - b) / delta
+        : hi === g
+          ? 2 + (b - r) / delta
+          : 4 + (r - g) / delta)
+    : 210;
+  return [
+    [-40, -20, 0, 20, 40],
+    [180, 160, 0, 20, 190],
+    [0, 0, 0, 0, 0],
+  ][kind].map((offset, i) => {
+    const l = [0.89, 0.7, 0.38, 0.56, 0.8][i],
+      a = Math.min(l, 1 - l) * Math.min(0.86, 0.42 + delta);
+    return (
+      "#" +
+      [0, 8, 4]
+        .map((n) => {
+          const k = (n + (hue + 720 + offset) / 30) % 12;
+          return Math.round(
+            255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))),
+          )
+            .toString(16)
+            .padStart(2, "0");
+        })
+        .join("")
+    );
+  });
+}
+export async function extract(file: File) {
+  const img = await createImageBitmap(file);
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const ctx = c.getContext("2d")!;
+  ctx.drawImage(img, 0, 0, 64, 64);
+  img.close();
+  const d = ctx.getImageData(0, 0, 64, 64).data;
+  const points: number[][] = [];
+  for (let i = 0; i < d.length; i += 4)
+    if (d[i + 3] > 128) points.push([d[i], d[i + 1], d[i + 2]]);
+  if (!points.length) throw Error();
+  const light = (v: number[]) => v[0] * 0.3 + v[1] * 0.59 + v[2] * 0.11;
+  points.sort((a, b) => light(b) - light(a));
+  let centers = [0.04, 0.25, 0.5, 0.75, 0.96].map(
+    (f) => points[Math.floor(points.length * f)],
+  );
+  for (let j = 0; j < 10; j++) {
+    const sums = centers.map(() => [0, 0, 0, 0]);
+    for (const p of points) {
+      let best = Infinity,
+        idx = 0;
+      centers.forEach((v, i) => {
+        const dist =
+          (v[0] - p[0]) ** 2 + (v[1] - p[1]) ** 2 + (v[2] - p[2]) ** 2;
+        if (dist < best) {
+          best = dist;
+          idx = i;
+        }
+      });
+      p.forEach((v, i) => (sums[idx][i] += v));
+      sums[idx][3]++;
+    }
+    centers = sums.map((v, i) =>
+      v[3] ? v.slice(0, 3).map((n) => n / v[3]) : centers[i],
+    );
+  }
+  centers.sort((a, b) => light(b) - light(a));
+  return [0, 2, 4, 3, 1].map(
+    (i) =>
+      "#" +
+      centers[i]
+        .map((n) => Math.round(n).toString(16).padStart(2, "0"))
+        .join(""),
+  );
+}
+export function snapshot(
+  art: Art,
+  w: number,
+  h: number,
+  type: string,
+  quality: number,
+) {
+  const c = document.createElement("canvas");
+  paint(c, art, w, h);
+  return new Promise<Blob>((resolve, reject) =>
+    c.toBlob(
+      (blob) => (blob && blob.type === type ? resolve(blob) : reject()),
+      type,
+      quality,
+    ),
+  );
+}
+export const videoType =
+  typeof MediaRecorder !== "undefined"
+    ? ["video/webm", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t))
+    : "";
+export async function movie(art: Art, w: number, h: number) {
+  const c = document.createElement("canvas");
+  const scale = 960 / Math.max(w, h);
+  const width = Math.max(2, 2 * Math.round((w * scale) / 2)),
+    height = Math.max(2, 2 * Math.round((h * scale) / 2));
+  function draw(time: number) {
+    paint(
+      c,
+      frame(art, (time * Math.PI) / 3000),
+      width,
+      height,
+      undefined,
+      144,
+    );
+  }
+  draw(0);
+  const stream = c.captureStream(24);
+  try {
+    const recorder = new MediaRecorder(stream, {
+      mimeType: videoType,
+      videoBitsPerSecond: 6000000,
+    });
+    const chunks: Blob[] = [];
+    return await new Promise<Blob>((resolve, reject) => {
+      recorder.ondataavailable = (e) => chunks.push(e.data);
+      recorder.onstop = () => resolve(new Blob(chunks, { type: videoType }));
+      recorder.onerror = reject;
+      recorder.start();
+      const start = performance.now();
+      const tick = () => {
+        if (recorder.state !== "recording") return;
+        const elapsed = performance.now() - start;
+        if (elapsed >= 6000) {
+          recorder.stop();
+          return;
+        }
+        draw(elapsed);
+        requestAnimationFrame(tick);
+      };
+      tick();
+    });
+  } finally {
+    stream.getTracks().forEach((t) => t.stop());
+  }
+}

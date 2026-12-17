@@ -4,7 +4,21 @@
 
 Create still or animated gradients in your browser. **Pick five colors from a photo**, lock the ones you love and generate **six variations** at a time. Download the result or send someone an editable copy. Free to use, with no sign-up.
 
-![GDPR in English with the Apricot palette and a warm glow below the preview](docs/editor.jpg)
+![Capsules in Wave mode with the Honey wine palette](docs/editor.jpg)
+
+## What's new
+
+- **50 palettes and 10 styles.** Open **View all** and search by name. Try Honey wine with Capsules or Orchid with Fluted halo.
+- **Capsules.** Switch between Straight and Wave. The background follows the palette. Click **Background** to preview a different tint.
+- **Fine adjustments.** Use the arrow keys on the count slider or double-click to restore its default. **Center** keeps your colors and settings.
+
+<details>
+<summary>Preview the new color picker</summary>
+
+![Background preview and palette suggestions in Portuguese](docs/picker.jpg)
+
+Click any color to edit it. Paste a six-digit HEX code and press Enter to apply. Escape discards the preview.
+</details>
 
 ## Gallery
 
@@ -16,9 +30,15 @@ Click a thumbnail to open that design in GDPR. Drag the artwork, change the grai
 | [![Liquid](docs/styles/4.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNmZmYxYzkiLCIjZmZhNjg4IiwiI2Q4NTI2MSIsIiNmNTg5NTIiLCIjZmZkODliIl0sImNvbGxlY3Rpb24iOjEsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoyLCJzdHlsZSI6NCwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Bloom](docs/styles/5.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNjYmE2ZjciLCIjODE1NGEwIiwiIzFlMWUyZSIsIiM0MzMzNjgiLCIjZjVjMmU3Il0sImNvbGxlY3Rpb24iOjIsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoxLCJzdHlsZSI6NSwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Linear](docs/styles/6.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiM5MGFhZmEiLCIjNDA0Y2IyIiwiIzEwMTUyZCIsIiMyMjI2NjIiLCIjNzg4NGVkIl0sImNvbGxlY3Rpb24iOjIsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLCJzdHlsZSI6NiwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Radial](docs/styles/7.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNlZGY0ZTciLCIjYTZlM2QxIiwiIzVhOWU5MCIsIiNhNmNkYTYiLCIjZjRlYmM0Il0sImNvbGxlY3Rpb24iOjAsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLjEsInN0eWxlIjo3LCJ4IjowLCJ5IjowLCJhbmdsZSI6MzIsImdyYWluU2l6ZSI6MSwidGV4dHVyZSI6MH0sInNpemUiOlsxOTIwLDEwODBdfQ==) |
 | Liquid | Bloom | Linear | Radial |
 
+| Fluted halo · 3:1 | Capsules · 16:9 |
+| :---: | :---: |
+| ![Fluted halo](docs/styles/8.jpg) | ![Capsules](docs/styles/9.jpg) |
+
+In **Style**, select either of these two styles and click **Load preset** to open the example.
+
 ## Make your first banner
 
-1. Select **Soft → Apricot** to recreate the warm palette above. Click any of the five swatches to change its color.
+1. Select **Soft → Apricot**. Click any of the five swatches to change its color.
 2. Start with **Noise 38%**, **Softness 64%** and **Distortion 55%**. Set noise to zero for a smooth surface, then bring it back until you like the texture.
 3. Click the dimensions below the preview. Select **Banner**, check the 3:1 ratio and click **Apply**.
 4. Click **Download PNG** to save `gdpr-1500x500.png`.
@@ -36,7 +56,7 @@ Enter whole numbers from 1 to 6000 pixels per side. Use the arrows between the f
 
 | Goal | Control |
 | --- | --- |
-| Keep the shape and try another palette | **New colors** cycles through the six palettes in the current collection before repeating. |
+| Keep the shape and try another palette | **New colors** cycles through all palettes in the current collection before repeating. |
 | Move the same colors around | Click the shuffle icon next to **New colors**. |
 | Try another composition | **Randomize** changes the palette, orientation and distortion while keeping noise and softness. |
 | Inspect the artwork | Click the expand icon below the preview. Press **Esc** to return. |
@@ -52,7 +72,8 @@ Switch from **Soft → Apricot** to **Night → Amethyst** and watch the backgro
 
 Press **Cmd/Ctrl + K** or click **⌘** for a searchable list of tools and the system, light and dark themes.
 
-- **Style** offers Organic, Aurora, Mesh, Silk, Liquid, Bloom, Linear and Radial. Drag the artwork to move it or double-click to recenter. Use the angle slider for Linear.
+- **Style** offers Organic, Aurora, Mesh, Silk, Liquid, Bloom, Linear, Radial, Fluted halo and Capsules. Drag the artwork to move it or double-click to recenter. Use the angle slider for Linear.
+- **View all** searches all 50 palettes. Under **Style**, choose **Fluted halo** or **Capsules** to customize the background and set 2–32 shapes. Click **Center** below the image to restore alignment without losing your edits. In **Capsules**, select **Straight** or **Wave**. The palette adapts to the count. **Background** follows the palette, including custom colors. Preview a tint or enter a HEX code and click **Apply**. A manual override lasts until you change colors or select **Automatic**. **Load preset** resets colors, locks, adjustments and size for the violet halo at 3:1 or warm capsules at 16:9.
 - **Variations** generates six related compositions. The heart saves the current image settings and dimensions to **Library**, alongside the session history.
 - **Color harmony** suggests analogous, complementary or monochrome colors using the middle swatch. Lock individual swatches before shuffling or extracting a palette from a local image.
 - **Advanced settings** controls grain size and texture. Edit a percentage directly or double-click a slider to reset it.

@@ -18,7 +18,7 @@ npm ci
 npm run dev
 ```
 
-3. Faça uma mudança por vez. Para alterar uma paleta, edite os cinco valores hexadecimais em `render.ts` e os nomes correspondentes em `ptNames` e `enNames` em `main.tsx`. A interface agrupa as cores em blocos de seis paletas. Se mudar essa quantidade, ajuste a navegação e os testes juntos.
+3. Em `palettes.ts`, cada linha contém a coleção, os nomes em português e inglês cinco cores hexadecimais e a cor de fundo das cápsulas. Preserve a ordem dos modelos e atualize as contagens em `editor.spec.ts`.
 4. Confira os dois idiomas, o uso pelo teclado, a tela de celular e a exportação. Adicione um cenário em `editor.spec.ts` ou `studio.spec.ts`. Atualize os dois READMEs e os guias de recursos em [português](FEATURES.pt-BR.md) e [inglês](../FEATURES.md).
 5. Em outro terminal, execute as verificações na raiz do projeto.
 

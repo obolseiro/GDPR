@@ -4,9 +4,23 @@
 
 Crie gradientes estáticos ou animados no navegador. **Extraia cinco cores de uma foto**, trave as suas favoritas e gere **seis variações** de uma vez. Baixe a arte ou envie um link para outra pessoa editar uma cópia. É grátis e dispensa cadastro.
 
-![Editor em português com a paleta Damasco](editor-pt.jpg)
+![Cápsulas em linha reta com a paleta Mel e vinho](editor-pt.jpg)
 
 Cada canto da interface acompanha as cores da região correspondente da prévia. Experimente alternar entre **Damasco** e **Ametista** ou editar uma cor. O brilho muda suavemente e fica fora do PNG. Se você usa a preferência de movimento reduzido do sistema, a troca é imediata.
+
+## Novidades
+
+- **50 paletas e 10 estilos.** Abra **Ver todas** e busque por nome. Experimente “Mel e vinho” em Cápsulas ou “Orquídea” no Halo estriado.
+- **Cápsulas.** Alterne entre Reta e Onda. O fundo acompanha as cores da paleta. Clique em **Fundo** para testar outro tom antes de aplicar.
+- **Ajustes precisos.** Use as setas no controle de quantidade ou dê dois cliques para restaurar o padrão. **Centralizar** mantém suas cores e ajustes.
+
+<details>
+<summary>Veja o novo seletor de cores</summary>
+
+![Seletor de fundo com prévia e sugestões](picker.jpg)
+
+Clique em qualquer cor para editar. Cole um código HEX de seis dígitos e pressione Enter para aplicar. Esc descarta a prévia.
+</details>
 
 ## Galeria
 
@@ -18,9 +32,15 @@ Clique em uma miniatura para abrir o desenho no GDPR. Experimente arrastá-lo, m
 | [![Líquido](styles/4.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNmZmYxYzkiLCIjZmZhNjg4IiwiI2Q4NTI2MSIsIiNmNTg5NTIiLCIjZmZkODliIl0sImNvbGxlY3Rpb24iOjEsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoyLCJzdHlsZSI6NCwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Floração](styles/5.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNjYmE2ZjciLCIjODE1NGEwIiwiIzFlMWUyZSIsIiM0MzMzNjgiLCIjZjVjMmU3Il0sImNvbGxlY3Rpb24iOjIsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjoxLCJzdHlsZSI6NSwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Linear](styles/6.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiM5MGFhZmEiLCIjNDA0Y2IyIiwiIzEwMTUyZCIsIiMyMjI2NjIiLCIjNzg4NGVkIl0sImNvbGxlY3Rpb24iOjIsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLCJzdHlsZSI6NiwieCI6MCwieSI6MCwiYW5nbGUiOjMyLCJncmFpblNpemUiOjEsInRleHR1cmUiOjB9LCJzaXplIjpbMTkyMCwxMDgwXX0=) | [![Radial](styles/7.jpg)](https://obolseiro.github.io/GDPR/#g=eyJhcnQiOnsiY29sb3JzIjpbIiNlZGY0ZTciLCIjYTZlM2QxIiwiIzVhOWU5MCIsIiNhNmNkYTYiLCIjZjRlYmM0Il0sImNvbGxlY3Rpb24iOjAsImdyYWluIjoyOCwiZmxvdyI6NzQsInNvZnQiOjY0LCJzZWVkIjowLjEsInN0eWxlIjo3LCJ4IjowLCJ5IjowLCJhbmdsZSI6MzIsImdyYWluU2l6ZSI6MSwidGV4dHVyZSI6MH0sInNpemUiOlsxOTIwLDEwODBdfQ==) |
 | Líquido | Floração | Linear | Radial |
 
+| Halo estriado · 3:1 | Cápsulas · 16:9 |
+| :---: | :---: |
+| ![Halo estriado](styles/8.jpg) | ![Cápsulas](styles/9.jpg) |
+
+Em **Estilo**, selecione um desses dois estilos e clique em **Usar modelo** para abrir o exemplo.
+
 ## Seu primeiro banner
 
-1. Escolha **Suaves → Damasco** para reproduzir os tons de pêssego da imagem acima. Clique em qualquer uma das cinco amostras para editar uma cor.
+1. Escolha **Suaves → Damasco**. Clique em qualquer uma das cinco amostras para editar uma cor.
 2. Experimente **38% de ruído**, **64% de suavidade** e **55% de distorção**. Reduza o ruído a zero para comparar a versão lisa com a granulada.
 3. Clique nas dimensões abaixo da prévia. Selecione **Banner**, confira a proporção 3:1 e clique em **Aplicar**.
 4. Clique em **Baixar PNG** para salvar `gdpr-1500x500.png`.
@@ -38,7 +58,7 @@ Cada lado aceita um número inteiro de 1 a 6000 px. Use as setas entre os campos
 
 | Quero… | Ação |
 | --- | --- |
-| Manter o desenho e trocar os tons | **Sortear** percorre as seis paletas da coleção sem repetir até esgotá-las. |
+| Manter o desenho e trocar os tons | **Sortear** percorre todas as paletas da coleção sem repetir até esgotá-las. |
 | Usar as mesmas cores em outras posições | Clique nas setas ao lado de **Sortear**. |
 | Explorar outra composição | **Aleatório** troca paleta, orientação e distorção. Mantém ruído e suavidade. |
 | Ver o resultado sem os controles | Use o ícone de ampliar abaixo da prévia. Saia com Esc. |
@@ -60,7 +80,8 @@ Para um fundo escuro, escolha **Noturnas → Ametista**. Abaixo está o mesmo ed
 
 Pressione **⌘ K** ou **Ctrl K** ou clique em **⌘** para buscar comandos e escolher entre os temas do sistema, claro ou escuro.
 
-- **Estilo** oferece Orgânico, Aurora, Malha, Seda, Líquido, Floração, Linear e Radial. Arraste a arte para movê-la e dê um duplo clique para centralizar. O estilo Linear inclui controle de ângulo.
+- **Estilo** oferece Orgânico, Aurora, Malha, Seda, Líquido, Floração, Linear, Radial, Halo estriado e Cápsulas. Arraste a arte para movê-la e dê um duplo clique para centralizar. O estilo Linear inclui controle de ângulo.
+- **Ver todas** abre a busca nas 50 paletas. Em **Estilo**, escolha **Halo estriado** ou **Cápsulas** para mudar o fundo e usar de 2 a 32 formas. A barra sob a imagem permite **Centralizar** a arte sem perder os ajustes. Em **Cápsulas**, escolha **Reta** ou **Onda**. As cores se redistribuem conforme a quantidade. O **Fundo** acompanha a paleta, inclusive com cores personalizadas. Experimente um tom ou digite um código HEX e clique em **Aplicar**. A escolha manual vale até mudar as cores ou selecionar **Automático**. **Usar modelo** redefine cores, travas, ajustes e tamanho para o halo violeta em 3:1 ou as cápsulas em 16:9.
 - **Variações** cria seis composições relacionadas. O coração salva o desenho e as dimensões na **Biblioteca**, onde também fica o histórico da sessão.
 - **Harmonia de cores** usa a amostra central para criar combinações análogas, complementares ou monocromáticas. Trave cores antes de embaralhar ou extrair uma paleta de uma imagem local.
 - **Ajustes avançados** permite escolher o tamanho e o tipo de grão. Edite uma porcentagem diretamente ou dê um duplo clique no controle deslizante para restaurar o valor inicial.

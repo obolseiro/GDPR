@@ -171,7 +171,7 @@ h2 {
   height: 14%;
   margin-bottom: 10px;
 }
-.colors label {
+.colors button {
   flex: 1;
   height: 100%;
   display: grid;
@@ -181,16 +181,8 @@ h2 {
 .colors svg {
   opacity: 0;
 }
-.colors label:hover svg {
+.colors button:hover svg {
   opacity: 1;
-}
-.colors input {
-  opacity: 0;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
 }
 .choices button {
   width: 14%;
@@ -760,7 +752,7 @@ body {
   .toast {
     animation: reveal 0.24s ease-out;
   }
-  .colors label {
+  .colors button {
     transition: background 0.45s;
   }
   .dock svg {
@@ -838,7 +830,7 @@ header button.moreExport:hover:enabled {
   width: 12px;
   height: 12px;
 }
-.colors label:hover svg {
+.colors button:hover svg {
   transform: translateY(-8px);
 }
 .control small input {
@@ -1430,4 +1422,331 @@ header button.moreExport:hover:enabled {
     transition: none !important;
     animation: none !important;
   }
+}
+button.browse {
+  font-size: 11px;
+  color: #0972ea;
+  background: #1781ff12;
+  padding: 4px 7px;
+  border-radius: 8px;
+  vertical-align: middle;
+  letter-spacing: normal;
+}
+[data-theme="dark"] button.browse {
+  color: #7bbaff;
+}
+.paletteGrid span {
+  display: flex;
+  border-radius: 9px;
+  overflow: hidden;
+  height: 36px;
+}
+.paletteGrid i {
+  flex: 1;
+}
+.sheet h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.shapeControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 16px;
+  background: #ffffffc9;
+  box-shadow: 0 2px 9px #1323440d;
+}
+section > .shapeControls {
+  margin: 14px auto 0;
+  width: min(100%, 680px);
+}
+[data-theme="dark"] .shapeControls {
+  background: #27272ce6;
+}
+.shapeControls label,
+.shapeControls button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: inherit;
+  cursor: pointer;
+}
+.shapeControls .countControl {
+  flex: 1 1 190px;
+  padding: 0 6px;
+  min-height: 32px;
+}
+.countControl input[type="range"] {
+  min-width: 50px;
+  margin: 0;
+  height: 32px;
+  flex: 1;
+  width: 0;
+  appearance: auto;
+  accent-color: #147bf3;
+  cursor: pointer;
+}
+.countControl output {
+  font-variant-numeric: tabular-nums;
+  min-width: 25px;
+  text-align: center;
+  color: #147bf3;
+}
+.shapeControls .backdropControl,
+.shapeControls button {
+  border-radius: 9px;
+  padding: 7px 9px;
+}
+.backdropControl,
+.alignment {
+  background: #8484941a;
+  border-radius: 11px;
+}
+.alignment {
+  display: flex;
+  padding: 3px;
+}
+.alignment button {
+  padding: 5px 8px;
+}
+.alignment button[aria-pressed="true"] {
+  background: white;
+  color: #202024;
+  box-shadow: 0 1px 4px #1112;
+}
+.shapeControls .recenter {
+  color: #147bf3;
+  background: #147bf310;
+}
+.shapeControls .backdropControl:hover,
+.shapeControls .recenter:hover {
+  background: #147bf321;
+}
+@media (max-width: 680px) {
+  .shapeControls {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .shapeControls .countControl {
+    flex-basis: 100%;
+  }
+  .shapeControls .backdropControl,
+  .shapeControls button {
+    padding: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shapeControls,
+  .paletteGrid {
+    animation: appearGallery 0.22s ease-out;
+  }
+  @keyframes appearGallery {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+.row h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.row button.browse {
+  margin: 0;
+  white-space: nowrap;
+}
+.colors button {
+  padding: 0;
+  border-radius: 0;
+  min-width: 0;
+  color: white;
+}
+.shapeControls button.backdropControl {
+  background: #8484941a;
+}
+.backdropControl i,
+.pickerRow i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #8884;
+  transition: background 0.35s;
+}
+.backdropControl small {
+  font-size: 10px;
+  color: #147bf3;
+}
+.picker {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.sheet .picker canvas {
+  height: clamp(65px, 15vh, 130px);
+  object-fit: fill;
+}
+.spectrum {
+  position: relative;
+  height: clamp(95px, 21vh, 190px);
+  border-radius: 14px;
+  touch-action: none;
+  cursor: crosshair;
+  background-image:
+    linear-gradient(transparent, black),
+    linear-gradient(90deg, white, transparent);
+}
+.spectrum i {
+  position: absolute;
+  pointer-events: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 5px #0007;
+  transform: translate(-50%, -50%);
+}
+.spectrum input[type="range"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+}
+.spectrum:focus-within {
+  outline: 2px solid #1681ff;
+}
+.sheet .picker input.hue {
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    red,
+    #ff0,
+    #0f0,
+    cyan,
+    blue,
+    magenta,
+    red
+  );
+  height: 13px;
+  margin: 3px 0;
+  border-radius: 10px;
+}
+.picker input.hue::-webkit-slider-thumb {
+  background: transparent;
+  border: 3px solid white;
+  box-shadow: 0 1px 5px #0006;
+  width: 19px;
+  height: 19px;
+}
+.pickerRow,
+.pickerRow label,
+.tones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pickerRow {
+  justify-content: space-between;
+}
+.pickerRow label {
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #8884;
+  border-radius: 11px;
+  padding: 8px;
+  gap: 6px;
+}
+.pickerRow input {
+  width: 74px;
+  font: 14px monospace;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-transform: uppercase;
+}
+.pickerRow input[aria-invalid="true"] {
+  color: #d83a32;
+}
+.pickerRow button.browse {
+  font-size: 12px;
+  gap: 6px;
+  padding: 9px;
+}
+.tones button {
+  flex: 1;
+  height: 38px;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px #8883;
+  color: white;
+}
+.tones svg {
+  filter: drop-shadow(0 1px 2px #0009);
+}
+.picker small {
+  font-size: 12px;
+  margin-bottom: -6px;
+}
+@media (max-width: 460px) {
+  .pickerRow {
+    flex-wrap: wrap;
+  }
+  .backdropControl small {
+    display: none;
+  }
+}
+
+.shapeControls :is(button, label, output) {
+  line-height: 18px;
+}
+.shapeControls button {
+  min-height: 34px;
+}
+.shapeControls .alignment button {
+  min-height: 28px;
+  min-width: 54px;
+}
+.shapeControls .alignment {
+  align-items: center;
+}
+.shapeControls .countControl {
+  gap: 10px;
+}
+.shapeControls .countControl output {
+  min-width: 24px;
+  color: inherit;
+  font-weight: 600;
+}
+:where(button, a, input):focus-visible {
+  outline: 2px solid #147bf3;
+  outline-offset: 2px;
+}
+.colors button:focus-visible {
+  outline-offset: -3px;
+}
+[data-theme="dark"] .shapeControls :is(.recenter, small) {
+  color: #85c0ff;
+}
+@media (max-width: 420px) {
+  .shapeControls .alignment button {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .backdropControl i,
+  .pickerRow i {
+    transition: none;
+  }
+}
+.alignment button[aria-pressed="true"]:not(:focus-visible),
+.paletteGrid button[aria-pressed="true"]:not(:focus-visible) {
+  outline: none;
+}
+.toolbar .dock button:last-child[title]::after {
+  right: 0;
 }

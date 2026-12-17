@@ -26,9 +26,9 @@ test("studio", async ({ page, context }) => {
   await title("Undo").click();
   await title("Lock 1").click();
   const first = page.getByLabel("Color 1", { exact: true });
-  const color = await first.inputValue();
+  const color = await first.getAttribute("value");
   await title("Pick a new palette").click();
-  expect(await first.inputValue()).toBe(color);
+  expect(await first.getAttribute("value")).toBe(color);
   await title("Style").click();
   await page.locator(".gallery").getByText("Linear").click();
   await click("Done");

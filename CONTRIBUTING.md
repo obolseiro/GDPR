@@ -20,7 +20,7 @@ npm run dev
 ## Make and verify your change
 
 - Keep both READMEs and the [English](FEATURES.md) and [Portuguese](docs/FEATURES.pt-BR.md) feature guides in sync.
-- To replace a palette, edit its five hex values in `render.ts` and the matching entries in `ptNames` and `enNames` in `main.tsx`. Collections currently contain six palettes each. Update navigation and tests together if that changes.
+- Each row in `palettes.ts` contains a collection ID, Portuguese and English names, five hex colors and the matching capsule background. Preserve preset order and update the counts in `editor.spec.ts`.
 - Check both languages, keyboard navigation, mobile layout and PNG export. Add a regression case to `editor.spec.ts` or `studio.spec.ts` for new behavior.
 
 In another terminal, run these commands from the project root.

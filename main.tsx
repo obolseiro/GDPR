@@ -1,3 +1,6 @@
+import { ColorPicker } from "./ColorPicker";
+import { capsuleBackdrop } from "./palettes";
+import { collections, ptNames, enNames } from "./palettes";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -50,34 +53,14 @@ import {
   snapshot,
   frame,
 } from "./studio";
-function Thumb({ value }: { value: Art }) {
+function Thumb({ value, wide = false }: { value: Art; wide?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    paint(ref.current!, value, 200, 116, undefined, 80);
-  }, [value]);
+    paint(ref.current!, value, wide ? 400 : 200, 116, undefined, 80);
+  }, [value, wide]);
   return <canvas ref={ref} />;
 }
 
-const ptNames = [
-  "Orvalho",
-  "Macaron",
-  "Damasco",
-  "Menta",
-  "Hortênsia",
-  "Argila",
-  "Pôr do sol",
-  "Lavanda",
-  "Bosque",
-  "Pitaya",
-  "Oceano",
-  "Manga",
-  "Fjord",
-  "Ametista",
-  "Vinho",
-  "Abismo",
-  "Âmbar",
-  "Eclipse",
-];
 const sizes = [
   [1800, 1200],
   [1500, 500],
@@ -86,26 +69,7 @@ const sizes = [
   [1080, 1920],
   [3840, 2160],
 ];
-const enNames = [
-  "Dew",
-  "Macaron",
-  "Apricot",
-  "Mint",
-  "Hydrangea",
-  "Clay",
-  "Sunset",
-  "Lavender",
-  "Forest",
-  "Dragon fruit",
-  "Ocean",
-  "Mango",
-  "Fjord",
-  "Amethyst",
-  "Wine",
-  "Abyss",
-  "Amber",
-  "Eclipse",
-];
+
 function App() {
   const [english, setEnglish] = useState(
     () => localStorage.getItem("gdpr-lang") === "en",
@@ -154,6 +118,8 @@ function App() {
         "Bloom",
         "Linear",
         "Radial",
+        "Fluted halo",
+        "Capsules",
       ]
     : [
         "Orgânico",
@@ -164,8 +130,22 @@ function App() {
         "Floração",
         "Linear",
         "Radial",
+        "Halo estriado",
+        "Cápsulas",
       ];
+  const [editing, edit] = useState(-1);
+  const [returnPanel, backTo] = useState("");
+  function pick(index: number) {
+    edit(index);
+    backTo(panel);
+    open("picker");
+  }
   const titles: Record<string, string> = {
+    picker:
+      editing < 0
+        ? t("Cor do fundo", "Background color")
+        : t("Cor ", "Color ") + (editing + 1),
+    catalog: t("Paletas", "Palettes"),
     styles: t("Estilo", "Style"),
     tools: t("Ferramentas", "Tools"),
     library: t("Biblioteca", "Library"),
@@ -223,6 +203,13 @@ function App() {
           locked.includes(i) ? art.colors[i] : color,
         ),
       };
+    if (
+      art.style === 9 &&
+      patch.colors &&
+      patch.colors.join() !== art.colors.join() &&
+      patch.background === undefined
+    )
+      patch = { ...patch, background: -1 };
     next.push({ ...art, ...patch });
     if (next.length > 80) next.shift();
     group.current = key;
@@ -241,17 +228,58 @@ function App() {
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   });
-  const start = art.collection * 6;
-  const choices = palettes.slice(start, start + 6);
+  const categoryNames = [
+    t("Suaves", "Soft"),
+    t("Vivas", "Vivid"),
+    t("Noturnas", "Night"),
+  ];
+  const category = collections[art.collection];
+  const choices = category.slice(0, 6);
+  if (category.includes(art.colors) && !choices.includes(art.colors))
+    choices[5] = art.colors;
+  const paletteName = (colors: string[]) => names[palettes.indexOf(colors)];
+  const normalize = (v: string) =>
+    v
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  const matches = collections.map((group) =>
+    group.filter((colors) =>
+      normalize(paletteName(colors)).includes(normalize(query.trim())),
+    ),
+  );
+  const halo = art.style === 8;
+  const bands = art.bands || (halo ? 16 : 10);
+  function stylePatch(style: number) {
+    return style >= 8 && style !== art.style
+      ? { style, x: 0, y: 0, seed: 0, ripple: 0, bands: 0, background: -1 }
+      : { style };
+  }
+  function loadExample() {
+    update({
+      ...initial,
+      style: art.style,
+      collection: halo ? 2 : 1,
+      colors: palettes[halo ? 39 : 28],
+      grain: halo ? 47 : 5,
+      soft: halo ? 64 : 100,
+    });
+    lock([]);
+    setSize(sizes[halo ? 1 : 2]);
+    show("");
+  }
+
   const seen = useRef(new Set<string[]>());
   function nextColors() {
     seen.current.add(art.colors);
-    let pool = choices.filter((p) => !seen.current.has(p));
+    let pool = category.filter((p) => !seen.current.has(p));
     if (!pool.length) {
       seen.current = new Set([art.colors]);
-      pool = choices.filter((p) => p !== art.colors);
+      pool = category.filter((p) => p !== art.colors);
     }
-    return pool[Math.floor(Math.random() * pool.length)];
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    seen.current.add(picked);
+    return picked;
   }
   function randomize() {
     update({
@@ -463,6 +491,7 @@ function App() {
     }
   }
   const commands: [string, typeof Heart, () => void][] = [
+    [titles.catalog, Layers, () => open("catalog")],
     [titles.styles, Layers, () => open("styles")],
     [titles.variants, Sparkles, variations],
     [titles.library, History, () => open("library")],
@@ -526,6 +555,68 @@ function App() {
     setDraft(size.map(String));
     dialog.current?.showModal();
   }
+  const automatic = halo ? "#161616" : capsuleBackdrop(art.colors);
+  const backdrop =
+    art.background < 0
+      ? automatic
+      : "#" + art.background.toString(16).padStart(6, "0");
+  function pickerPatch(value: string): Partial<Art> {
+    if (editing < 0)
+      return { background: value ? parseInt(value.slice(1), 16) : -1 };
+    const colors = art.colors.map((c, i) => (i === editing ? value : c));
+    return {
+      colors,
+      ...(art.style === 9 && colors.join() !== art.colors.join()
+        ? { background: -1 }
+        : {}),
+    };
+  }
+  const shapeControls = art.style >= 8 && (
+    <div className="shapeControls" key={art.style}>
+      <label className="countControl">
+        {halo ? t("Faixas", "Bands") : t("Cápsulas", "Capsules")}
+        <input
+          type="range"
+          min="2"
+          max="32"
+          value={bands}
+          aria-label={halo ? t("Faixas", "Bands") : t("Cápsulas", "Capsules")}
+          title={t(
+            "Setas para ajustar · Duplo clique para restaurar",
+            "Arrow keys to adjust · Double-click to reset",
+          )}
+          onDoubleClick={() => update({ bands: 0 })}
+          onChange={(e) => update({ bands: +e.target.value }, "bands")}
+        />
+        <output>{bands}</output>
+      </label>
+      <button
+        className="backdropControl"
+        value={backdrop}
+        onClick={() => pick(-1)}
+      >
+        <i style={{ background: backdrop }} />
+        {t("Fundo", "Background")}
+        {!halo && art.background < 0 && <small>Auto</small>}
+      </button>
+      {!halo && (
+        <div className="alignment">
+          {[t("Reta", "Straight"), t("Onda", "Wave")].map((name, ripple) => (
+            <button
+              key={name}
+              aria-pressed={art.ripple === ripple}
+              onClick={() => update({ ripple })}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+      <button className="recenter" onClick={() => update({ x: 0, y: 0 })}>
+        {t("Centralizar", "Center")}
+      </button>
+    </div>
+  );
   return (
     <>
       <header>
@@ -621,7 +712,13 @@ function App() {
                 const d = drag.current;
                 if (!d || !e.currentTarget.hasPointerCapture(e.pointerId))
                   return;
-                const clamp = (v: number) => Math.min(0.5, Math.max(-0.5, v));
+                if (
+                  group.current !== "drag" &&
+                  Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6
+                )
+                  return;
+                const clamp = (v: number) =>
+                  Math.abs(v) < 0.018 ? 0 : Math.min(0.5, Math.max(-0.5, v));
                 update(
                   {
                     x: clamp(
@@ -660,6 +757,7 @@ function App() {
               </button>
             )}
           </div>
+          {panel !== "styles" && !full && shapeControls}
           <div className="toolbar">
             <button onClick={openSize}>
               <Scaling />
@@ -736,25 +834,16 @@ function App() {
           <div className="swatches">
             <div className="colors">
               {art.colors.map((color, i) => (
-                <label key={i} style={{ background: color }} title={color}>
+                <button
+                  key={i}
+                  style={{ background: color }}
+                  title={color}
+                  value={color}
+                  aria-label={t("Cor ", "Color ") + (i + 1)}
+                  onClick={() => pick(i)}
+                >
                   <Pipette />
-                  <input
-                    type="color"
-                    aria-label={t("Cor ", "Color ") + (i + 1)}
-                    value={color}
-                    onClick={() => (group.current = "")}
-                    onChange={(e) =>
-                      update(
-                        {
-                          colors: art.colors.map((c, j) =>
-                            i === j ? e.target.value : c,
-                          ),
-                        },
-                        "color" + i,
-                      )
-                    }
-                  />
-                </label>
+                </button>
               ))}
             </div>
             <div className="locks">
@@ -782,24 +871,25 @@ function App() {
             </div>
           </div>{" "}
           <div className="row">
-            <h2>{t("Paletas", "Palettes")}</h2>
+            <h2>
+              {titles.catalog}{" "}
+              <button className="browse" onClick={() => open("catalog")}>
+                {t("Ver todas", "View all")} · {palettes.length}
+              </button>
+            </h2>
             <small>
               {names[palettes.indexOf(art.colors)] ??
                 t("Personalizada", "Custom")}
             </small>
           </div>
           <div className="tabs">
-            {[
-              t("Suaves", "Soft"),
-              t("Vivas", "Vivid"),
-              t("Noturnas", "Night"),
-            ].map((name, collection) => (
+            {categoryNames.map((name, collection) => (
               <button
                 key={name}
                 aria-pressed={collection === art.collection}
                 onClick={() => {
                   if (collection !== art.collection)
-                    update({ collection, colors: palettes[collection * 6] });
+                    update({ collection, colors: collections[collection][0] });
                 }}
               >
                 {name}
@@ -810,7 +900,7 @@ function App() {
             {choices.map((colors, i) => (
               <button
                 key={i}
-                title={names[start + i]}
+                title={paletteName(colors)}
                 aria-pressed={art.colors === colors}
                 style={{
                   background:
@@ -836,8 +926,20 @@ function App() {
           {(
             [
               ["grain", t("Ruído", "Noise")],
-              ["soft", t("Suavidade", "Softness")],
-              ["flow", t("Distorção", "Distortion")],
+              [
+                "soft",
+                art.style === 9
+                  ? t("Arredondamento", "Roundness")
+                  : t("Suavidade", "Softness"),
+              ],
+              [
+                "flow",
+                halo
+                  ? t("Refração", "Refraction")
+                  : art.style === 9
+                    ? t("Sobreposição", "Overlap")
+                    : t("Distorção", "Distortion"),
+              ],
             ] as const
           ).map(([key, title]) => (
             <label key={key} className="control">
@@ -922,7 +1024,7 @@ function App() {
               node.querySelector<HTMLInputElement>(".search")?.focus();
             }
           }}
-          onCancel={() => show("")}
+          onCancel={() => show(panel === "picker" ? returnPanel : "")}
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               const r = e.currentTarget.getBoundingClientRect();
@@ -932,7 +1034,7 @@ function App() {
                 e.clientY < r.top ||
                 e.clientY > r.bottom
               )
-                show("");
+                show(panel === "picker" ? returnPanel : "");
             }
           }}
         >
@@ -941,12 +1043,27 @@ function App() {
             <button
               className="close"
               title={t("Fechar", "Close")}
-              onClick={() => show("")}
+              onClick={() => show(panel === "picker" ? returnPanel : "")}
             >
               <X />
             </button>
           </div>
           <div className="sheet" key={panel}>
+            {panel === "picker" && (
+              <ColorPicker
+                initial={editing < 0 ? backdrop : art.colors[editing]}
+                automatic={editing < 0 ? automatic : undefined}
+                colors={art.colors}
+                english={english}
+                preview={(value) => (
+                  <Thumb wide value={{ ...art, ...pickerPatch(value) }} />
+                )}
+                apply={(value) => {
+                  update(pickerPatch(value), "color" + editing);
+                  show(returnPanel);
+                }}
+              />
+            )}
             {panel === "tools" && (
               <>
                 <input
@@ -994,19 +1111,79 @@ function App() {
                 </div>
               </>
             )}
+            {panel === "catalog" && (
+              <>
+                <input
+                  type="search"
+                  className="search"
+                  placeholder={t("Buscar paleta…", "Search palettes…")}
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+                {matches.map(
+                  (group, collection) =>
+                    group.length > 0 && (
+                      <section key={collection}>
+                        <h3>
+                          {categoryNames[collection]} · {group.length}
+                        </h3>
+                        <div className="gallery paletteGrid">
+                          {group.map((colors) => (
+                            <button
+                              key={paletteName(colors)}
+                              aria-pressed={colors === art.colors}
+                              className={
+                                colors === art.colors ? "selected" : ""
+                              }
+                              onClick={() => {
+                                update({ collection, colors });
+                                show("");
+                              }}
+                            >
+                              <span>
+                                {colors.map((color) => (
+                                  <i
+                                    key={color}
+                                    style={{ background: color }}
+                                  />
+                                ))}
+                              </span>
+                              {paletteName(colors)}
+                            </button>
+                          ))}
+                        </div>
+                      </section>
+                    ),
+                )}
+                {matches.every((group) => !group.length) && (
+                  <small>
+                    {t("Nenhuma paleta encontrada", "No palettes found")}
+                  </small>
+                )}
+              </>
+            )}
             {panel === "styles" && (
               <>
+                {shapeControls}
+                {art.style >= 8 && (
+                  <button className="browse" onClick={loadExample}>
+                    {t("Usar modelo", "Load preset")} · {halo ? "3:1" : "16:9"}
+                  </button>
+                )}
                 <div className="gallery">
-                  {styles.map((name, i) => (
-                    <button
-                      key={name}
-                      className={i === art.style ? "selected" : ""}
-                      onClick={() => update({ style: i })}
-                    >
-                      <Thumb value={{ ...art, style: i }} />
-                      {name}
-                    </button>
-                  ))}
+                  {[8, 9, 0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+                    const name = styles[i];
+                    return (
+                      <button
+                        key={name}
+                        className={i === art.style ? "selected" : ""}
+                        onClick={() => update(stylePatch(i))}
+                      >
+                        <Thumb value={{ ...art, ...stylePatch(i) }} />
+                        {name}
+                      </button>
+                    );
+                  })}
                 </div>
                 {art.style === 6 && (
                   <label>

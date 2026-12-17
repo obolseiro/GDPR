@@ -1,23 +1,6 @@
-export const palettes = [
-  "f3eee3 b5d0df 599ea8 8bb8a1 dce1bd",
-  "feece6 f5c2e7 b28fc9 cba6f7 f5e0dc",
-  "fff3de f4b8a3 d78889 f1bfa4 f9e2af",
-  "edf4e7 a6e3d1 5a9e90 a6cda6 f4ebc4",
-  "eff1ff b4befe 8187c2 89b4df cddff9",
-  "f6eee2 d6beab 997b80 c09e98 ebd4be",
-  "fff1c9 ffa688 d85261 f58952 ffd89b",
-  "f4dcff 929dea 5748ad c997ed ffbacb",
-  "f3f7cd b5ce79 356551 6caa83 e0d68b",
-  "fff3e6 f49ac0 a64381 fe9588 ffd3ad",
-  "ccdfff 6da5ef 202976 4166ce 99efe7",
-  "fff9ab ffd36a f07139 fba047 ffe693",
-  "88c0d0 5e81ac 242d43 434c5e 8fbcbb",
-  "cba6f7 8154a0 1e1e2e 433368 f5c2e7",
-  "e6aa85 a14e69 301f39 633049 d67874",
-  "94e2d5 298181 122835 164759 76b9a2",
-  "e5b97c 89593f 251f29 533a34 da8955",
-  "90aafa 404cb2 10152d 222662 7884ed",
-].map((row) => row.split(" ").map((hex) => "#" + hex));
+import { drawShapes } from "./shapes";
+import { palettes } from "./palettes";
+export { palettes };
 export const initial = {
   colors: palettes[0],
   collection: 0,
@@ -31,6 +14,9 @@ export const initial = {
   angle: 0,
   grainSize: 1,
   texture: 0,
+  bands: 0,
+  ripple: 0,
+  background: -1,
 };
 export type Art = typeof initial;
 
@@ -72,10 +58,30 @@ export function paint(
   onLight?: (...colors: string[]) => void,
   resolution = 384,
 ) {
-  const { colors, grain, flow, soft, seed } = art;
+  const { colors, flow, soft, seed } = art;
   const rgb = colors.map((hex) =>
     [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
   );
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
+  const out = canvas.getContext("2d")!;
+  if (art.style >= 8) {
+    drawShapes(out, art, rgb, resolution);
+    if (onLight) {
+      const sample = document.createElement("canvas");
+      sample.width = sample.height = 120;
+      const context = sample.getContext("2d")!;
+      context.drawImage(canvas, 0, 0, 120, 120);
+      const pixels = context.getImageData(0, 0, 120, 120);
+      onLight(
+        ambientLight(pixels),
+        ambientLight(pixels, true),
+        ambientLight(pixels, false, false),
+        ambientLight(pixels, true, false),
+      );
+    }
+    return addNoise(out, w, h, art);
+  }
   const field = document.createElement("canvas");
   const n = (field.width = field.height = resolution);
   const ctx = field.getContext("2d")!,
@@ -187,10 +193,16 @@ export function paint(
     ambientLight(data, true, false),
   );
   ctx.putImageData(data, 0, 0);
-  if (canvas.width !== w) canvas.width = w;
-  if (canvas.height !== h) canvas.height = h;
-  const out = canvas.getContext("2d")!;
   out.drawImage(field, 0, 0, w, h);
+  addNoise(out, w, h, art);
+}
+function addNoise(
+  out: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  art: Art,
+) {
+  const { grain } = art;
   if (!grain) return;
   let state = 12345;
   function random() {
@@ -215,9 +227,22 @@ export function paint(
         }
       for (let x = 0, i = row * w * 4; x < w; x++, i += 4) {
         const l = Math.floor(x / unit) * 3;
-        d[i] += line[l];
-        d[i + 1] += line[l + 1];
-        d[i + 2] += line[l + 2];
+        const amount =
+          art.style === 8 && art.background === -1
+            ? Math.min(
+                1,
+                0.16 +
+                  Math.max(
+                    Math.abs(d[i] - 22),
+                    Math.abs(d[i + 1] - 22),
+                    Math.abs(d[i + 2] - 22),
+                  ) /
+                    78,
+              )
+            : 1;
+        d[i] += line[l] * amount;
+        d[i + 1] += line[l + 1] * amount;
+        d[i + 2] += line[l + 2] * amount;
       }
     }
     out.putImageData(strip, 0, top);

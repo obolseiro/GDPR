@@ -24,6 +24,11 @@ export function restore(raw: string | null): Scene | null {
     } as Art;
     for (const key of Object.keys(initial) as (keyof Art)[]) {
       if (key === "colors") continue;
+      if (
+        (key === "ripple" || key === "bands" || key === "background") &&
+        art[key] === undefined
+      )
+        continue;
       const val = art[key];
       if (!Number.isFinite(val)) return null;
       clean[key] = val;
@@ -44,7 +49,13 @@ export function restore(raw: string | null): Scene | null {
     if (
       ![style, collection, texture, grainSize].every(Number.isInteger) ||
       style < 0 ||
-      style > 7 ||
+      style > 9 ||
+      ![0, 1].includes(clean.ripple) ||
+      !Number.isInteger(clean.bands) ||
+      (clean.bands !== 0 && (clean.bands < 2 || clean.bands > 32)) ||
+      !Number.isInteger(clean.background) ||
+      clean.background < -1 ||
+      clean.background > 0xffffff ||
       collection < 0 ||
       collection > 2 ||
       texture < 0 ||

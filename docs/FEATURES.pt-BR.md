@@ -8,7 +8,7 @@ Clique em **⌘** ou pressione **⌘ K** no Mac ou **Ctrl K** no Windows e no Li
 
 | Ferramenta | Como funciona |
 | --- | --- |
-| Paletas | 18 paletas, seis em cada coleção. Escolha entre Suaves, Vivas e Noturnas. |
+| Paletas | 50 paletas com busca em Suaves (16), Vivas (17) e Noturnas (17). |
 | Amostras | Edite cinco cores por vez. Passe o mouse sobre as amostras ou toque nos cadeados no celular para fixar as que quiser manter. |
 | Sortear | Troca a paleta dentro da coleção e preserva o desenho e as cores travadas. |
 | Embaralhar | Troca a posição das cores desbloqueadas. |
@@ -18,7 +18,8 @@ Clique em **⌘** ou pressione **⌘ K** no Mac ou **Ctrl K** no Windows e no Li
 
 ## Desenho e textura
 
-- Escolha **Orgânico, Aurora, Malha, Seda, Líquido, Floração, Linear** ou **Radial**. No Linear, ajuste também o ângulo. Arraste a arte para reposicionar o desenho e dê dois cliques para centralizar.
+- Escolha **Orgânico, Aurora, Malha, Seda, Líquido, Floração, Linear, Radial, Halo estriado e Cápsulas**. No Linear, ajuste também o ângulo. Arraste a arte para reposicionar o desenho e dê dois cliques para centralizar.
+- **Ver todas** abre a busca nas 50 paletas. Em **Estilo**, escolha **Halo estriado** ou **Cápsulas** para mudar o fundo e usar de 2 a 32 formas. Use as setas no controle de quantidade e dê dois cliques para voltar ao padrão de 10 cápsulas ou 16 faixas. A barra sob a imagem permite **Centralizar** a arte sem perder os ajustes. Em **Cápsulas**, escolha **Reta** ou **Onda**. As cores se redistribuem conforme a quantidade. O **Fundo** acompanha a paleta, inclusive com cores personalizadas. Experimente um tom ou digite um código HEX de seis dígitos e pressione Enter ou clique em **Aplicar**. A escolha manual vale até mudar as cores ou selecionar **Automático**. **Usar modelo** redefine cores, travas, ajustes e tamanho para o halo violeta em 3:1 ou as cápsulas em 16:9.
 - Zere o **Ruído** para tirar o grão. Aumente a **Suavidade** para mesclar os tons. A **Distorção** curva as formas orgânicas. Os estilos Linear e Radial mantêm a geometria reta e circular.
 - Digite a porcentagem ou dê dois cliques no controle deslizante principal para restaurar o padrão. Nos **Ajustes avançados**, escolha grãos de 1 a 5 px e textura fina, colorida ou uniforme.
 - **Variações** cria seis versões com o mesmo estilo e as mesmas cores. Escolha uma ou gere mais seis.

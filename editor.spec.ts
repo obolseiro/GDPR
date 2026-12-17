@@ -234,3 +234,55 @@ test("alinhamento dos controles de formas", async ({ page }) => {
       .toBe(width);
   }
 });
+test("sorteio seletivo e comparação sem alterar histórico", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const art = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("gdpr-last")!).art);
+  const pixels = () =>
+    page
+      .locator(".stage canvas:not(.fadeCanvas)")
+      .evaluate((el) =>
+        (el as HTMLCanvasElement).toDataURL("image/jpeg", 0.25),
+      );
+  const original = await pixels();
+  const initial = await art();
+  await page.getByTitle("Opções de sorteio").click();
+  const dialog = page.locator("dialog[open]");
+  await dialog.getByLabel("Ruído").check();
+  await dialog.getByLabel("Paleta").uncheck();
+  await dialog.getByLabel("Composição").uncheck();
+  await expect(dialog.getByLabel("Ruído")).toBeDisabled();
+  await page.screenshot({ path: test.info().outputPath("options.jpg") });
+  await dialog.getByText("Sortear agora").click();
+  const next = await art();
+  expect(next.grain).not.toEqual(initial.grain);
+  expect({ ...next, grain: initial.grain }).toEqual(initial);
+  await page.keyboard.down("b");
+  await expect(page.getByText("Antes", { exact: true })).toBeVisible();
+  expect((await pixels()) === original).toBeTruthy();
+  await page.keyboard.up("b");
+  await expect(page.locator(".compareLabel")).toHaveCount(0);
+  expect(await art()).toEqual(next);
+  await page.reload();
+  await page.getByTitle("Opções de sorteio").click();
+  await expect(dialog.getByLabel("Ruído")).toBeChecked();
+  await dialog.getByText("Restaurar padrão").click();
+  await expect(dialog.getByLabel("Composição")).toBeChecked();
+});
+test("guias durante o arraste", async ({ page }) => {
+  await page.goto("/");
+  const c = page.locator(".stage canvas:not(.fadeCanvas)");
+  const r = (await c.boundingBox())!;
+  await page.mouse.move(r.x + 40, r.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(r.x + 41, r.y + 90);
+  await expect(page.locator(".guides i")).toBeVisible();
+  await page.keyboard.down("Alt");
+  await page.mouse.move(r.x + 42, r.y + 90);
+  await expect(page.locator(".guides i")).toHaveCount(0);
+  await page.mouse.up();
+  await page.keyboard.up("Alt");
+  await expect(page.locator(".guides")).toHaveCount(0);
+});

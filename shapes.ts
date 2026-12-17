@@ -2,8 +2,8 @@ import { capsuleBackdrop } from "./palettes";
 import type { Art } from "./render";
 
 function ramp(rgb: number[][], position: number) {
-  const t = Math.min(1, Math.max(0, position)) * 4;
-  const i = Math.min(3, Math.floor(t));
+  const t = Math.min(1, Math.max(0, position)) * (rgb.length - 1);
+  const i = Math.min(rgb.length - 2, Math.floor(t));
   return rgb[i].map((v, c) => v + (rgb[i + 1][c] - v) * (t - i));
 }
 
@@ -12,8 +12,9 @@ export function drawShapes(
   art: Art,
   rgb: number[][],
   resolution: number,
+  w = out.canvas.width,
+  h = out.canvas.height,
 ) {
-  const { width: w, height: h } = out.canvas;
   const { x, y, seed, soft, flow } = art;
   const halo = art.style === 8;
   const count = art.bands || (halo ? 16 : 10);
@@ -21,21 +22,31 @@ export function drawShapes(
     art.background < 0
       ? halo
         ? 0x161616
-        : parseInt(capsuleBackdrop(art.colors).slice(1), 16)
+        : parseInt(capsuleBackdrop(art.fx?.stops ?? art.colors).slice(1), 16)
       : art.background;
   const wave = Math.sin(seed / 2);
   if (!halo) {
     out.fillStyle = "#" + background.toString(16).padStart(6, "0");
-    out.fillRect(0, 0, w, h);
+    if (art.fx?.alpha) out.clearRect(0, 0, w, h);
+    else out.fillRect(0, 0, w, h);
     const pitch = 1 - flow * 0.0067;
     const width = (0.678 * w) / (1 + (count - 1) * pitch);
     const height = 0.66 * h;
     out.save();
     out.shadowColor = "rgba(40,10,10,.13)";
     out.shadowBlur = Math.min(width, height) * 0.08;
+    const shift = (art.cycle ?? 0) * count;
+    const step = Math.floor(shift),
+      fraction = shift - step;
+    const ease = fraction * fraction * (3 - 2 * fraction);
+    const stops = Array.from({ length: count }, (_, i) =>
+      ramp(rgb, i / (count - 1)),
+    );
     for (let i = 0; i < count; i++) {
       const t = i / (count - 1);
-      const color = ramp(rgb, t);
+      const index = (i - step + count) % count;
+      const next = stops[(index + count - 1) % count];
+      const color = stops[index].map((v, j) => v + (next[j] - v) * ease);
       out.fillStyle = "rgb(" + color.join(" ") + ")";
       out.beginPath();
       out.roundRect(

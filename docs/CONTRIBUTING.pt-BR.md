@@ -40,3 +40,7 @@ git push -u origin HEAD
 ```
 
 7. Abra um pull request do seu fork para `obolseiro/GDPR` na branch `main`. Explique o problema, a solução e como testar. Para mudanças de interface, inclua capturas de antes e depois e vincule a issue relacionada.
+
+## Galeria
+
+Envie uma proposta por pull request em `Gallery.tsx` com identificador único, título, crédito e uma cena validada de um projeto v1. Remova dados pessoais. Inclua uma prévia e declare que criou a arte e autoriza sua redistribuição e remix sob CC0. A equipe revisa autoria, permissão e funcionamento antes da inclusão. Para denunciar ou solicitar remoção, abra uma issue com o código da obra. Evite expor dados pessoais.

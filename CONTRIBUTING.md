@@ -45,3 +45,7 @@ git push -u origin HEAD
 ```
 
 Open a pull request from your branch to `obolseiro/GDPR` on `main`. Explain the problem, the change and how to verify it. Link related issues and include before-and-after screenshots for visual changes.
+
+## Gallery
+
+Submit a pull request in `Gallery.tsx` with a unique ID, title, credit and a validated scene from a v1 project. Remove personal information. Attach a preview and confirm that you created the design and release that design under CC0 for reuse and remix. Maintainers review attribution, permission and rendering before inclusion. Report a problem or request removal through an issue with the design code. Keep personal details private.

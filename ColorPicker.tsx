@@ -1,3 +1,4 @@
+import { converter, formatCss, formatHex, displayable, parse } from "culori";
 import { useState, type ReactNode, type PointerEvent } from "react";
 import { Check } from "lucide-react";
 
@@ -48,13 +49,17 @@ export function ColorPicker({
   const [coords, setCoords] = useState(() => hsv(initial));
   const [h, s, v] = coords;
   const [draft, setDraft] = useState(initial);
+  const [format, choose] = useState("HEX");
+  const [typed, type] = useState<string | null>(null);
   const valid = /^#[0-9a-f]{6}$/i.test(draft);
   const current = valid ? draft : hex(coords);
   function move(next: number[]) {
+    type(null);
     setCoords(next);
     setDraft(hex(next));
   }
   function select(value: string) {
+    type(null);
     setDraft(value);
     if (/^#[0-9a-f]{6}$/i.test(value)) setCoords(hsv(value));
   }
@@ -117,25 +122,46 @@ export function ColorPicker({
       <div className="pickerRow">
         <label>
           <i style={{ background: current }} />
-          HEX
+          <select
+            className="formatChoice"
+            aria-label={t("Formato", "Format")}
+            value={format}
+            onChange={(e) => {
+              choose(e.target.value);
+              type(null);
+              setDraft(current);
+            }}
+          >
+            {["HEX", "RGB", "HSL", "OKLCH"].map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
           <input
-            aria-label="HEX"
+            aria-label={format}
+            className={format === "HEX" ? "" : "cssInput"}
+            spellCheck={false}
+            value={
+              format === "HEX"
+                ? draft
+                : (typed ??
+                  formatCss(converter(format.toLowerCase() as "rgb")(current)))
+            }
             onKeyDown={(e) => {
               if (e.key === "Enter" && valid) apply(current);
             }}
-            value={draft}
-            spellCheck={false}
             onFocus={(e) => e.target.select()}
-            onChange={(e) =>
-              select(
-                "#" +
-                  e.target.value
-                    .trim()
-                    .replace(/^#/, "")
-                    .slice(0, 6)
-                    .toLowerCase(),
-              )
-            }
+            onChange={(e) => {
+              const v = e.target.value.trim();
+              if (format === "HEX") {
+                select("#" + v.replace(/^#/, "").slice(0, 6).toLowerCase());
+                return;
+              }
+              const color = parse(v);
+              if (color) {
+                select(formatHex(color));
+              } else setDraft("");
+              type(v);
+            }}
             aria-invalid={!valid}
           />
         </label>
@@ -146,6 +172,9 @@ export function ColorPicker({
           </button>
         )}
       </div>
+      {typed && valid && !displayable(typed) && (
+        <small>{t("Ajustado à gama sRGB", "Clipped to sRGB")}</small>
+      )}
       <small>
         {automatic
           ? t(

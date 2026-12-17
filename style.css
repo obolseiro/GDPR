@@ -1468,7 +1468,7 @@ section > .shapeControls {
 [data-theme="dark"] .shapeControls {
   background: #27272ce6;
 }
-.shapeControls label,
+.shapeControls .countControl,
 .shapeControls button {
   display: flex;
   align-items: center;
@@ -1749,4 +1749,377 @@ section > .shapeControls {
 }
 .toolbar .dock button:last-child[title]::after {
   right: 0;
+}
+.shuffleBar {
+  display: flex;
+  margin-top: 10px;
+  align-items: stretch;
+}
+.shuffleBar button.random,
+.shuffleBar button.random:hover:enabled {
+  flex: 1;
+  margin: 0;
+  border-radius: 12px 0 0 12px;
+  padding-inline: 6px;
+}
+.shuffleBar button.shuffleSettings,
+.shuffleBar button.shuffleSettings:hover:enabled {
+  width: 44px;
+  color: white;
+  background: linear-gradient(#228bff, #0571e8);
+  border-radius: 0 12px 12px 0;
+  box-shadow:
+    inset 1px 1px 1px #ffffff66,
+    0 2px 5px #0060db26;
+}
+.shuffleBar button:hover {
+  filter: brightness(1.06);
+}
+.shuffleOptions label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 2px;
+  cursor: pointer;
+  border-bottom: 1px solid #80808029;
+}
+.shuffleOptions input {
+  appearance: none;
+  width: 38px;
+  height: 23px;
+  cursor: pointer;
+  background: #87879255;
+  border-radius: 14px;
+  padding: 3px;
+  margin: 0;
+  opacity: 1;
+}
+.shuffleOptions input::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0003;
+}
+.shuffleOptions input:checked {
+  background: #147bf3;
+}
+.shuffleOptions input:checked::before {
+  transform: translateX(15px);
+}
+.shuffleOptions input:disabled {
+  cursor: default;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shuffleOptions input {
+    transition: background 0.16s;
+  }
+  .shuffleOptions input::before {
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1.1);
+  }
+}
+.guides,
+.compareLabel {
+  grid-area: 1/1;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+.guides {
+  overflow: hidden;
+  border-radius: 20px;
+}
+.guides i,
+.guides b {
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 0 0 1px #166ada88;
+}
+.guides i {
+  height: 100%;
+  width: 1px;
+  left: 50%;
+}
+.guides b {
+  width: 100%;
+  height: 1px;
+  top: 50%;
+}
+.compareLabel {
+  align-self: start;
+  margin: 14px;
+  padding: 7px 14px;
+  color: white;
+  background: #15161ae0;
+  font-size: 13px;
+  border-radius: 20px;
+}
+.sheet .miniStudio {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-radius: 16px;
+  background: #f0f0f4;
+  box-shadow: 0 2px 12px #0001;
+}
+[data-theme="dark"] .sheet .miniStudio {
+  background: #27272c;
+}
+.miniScroll {
+  overflow: auto;
+  max-height: min(30vh, 280px);
+  padding: 15px;
+}
+.miniArt {
+  position: relative;
+  margin: auto;
+}
+.miniArt canvas {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.miniArt button.point {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 6px #0006;
+  touch-action: none;
+  cursor: grab;
+}
+.point.active {
+  outline: 2px solid #147bf3;
+  outline-offset: 2px;
+}
+.meshLaunch {
+  margin: 8px auto 0;
+}
+.sheet textarea {
+  resize: vertical;
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  box-sizing: border-box;
+  background: #8881;
+  border: 1px solid #8884;
+  width: 100%;
+}
+.sheet .studioRange {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.sheet .studioRange span {
+  display: flex;
+  justify-content: space-between;
+}
+.studioRange output {
+  font-variant-numeric: tabular-nums;
+}
+.sheet label.checkLine,
+.stopLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.sheet .studioRange input[type="range"],
+.sheet > input[type="range"] {
+  appearance: auto;
+  accent-color: #147bf3;
+  height: 22px;
+  margin: 0;
+}
+.sheet .checkLine input {
+  width: 18px;
+  height: 18px;
+  accent-color: #147bf3;
+}
+.stopLine button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  font-family: monospace;
+}
+.stopLine i {
+  height: 30px;
+  width: 48px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #7773;
+}
+.sheet select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.studio .commands button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.layerItem {
+  display: grid;
+  gap: 12px;
+  border: 1px solid #8884;
+  padding: 14px;
+  border-radius: 16px;
+}
+.layerItem button {
+  font-size: 12px;
+}
+.audioFile input {
+  width: 100%;
+}
+.compression {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+.compression img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+}
+.full .zenDock {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  border-radius: 16px;
+  background: #ffffffdb;
+  box-shadow: 0 2px 24px #0002;
+  padding: 4px;
+  color: #151515;
+  z-index: 5;
+}
+.full .zenDock button {
+  position: static;
+  background: transparent;
+  padding: 12px;
+}
+.guides.safe i {
+  inset: 10%;
+  height: auto;
+  width: auto;
+  background: none;
+  outline: 1px dashed #fff;
+  box-shadow: 0 0 0 1px #1115;
+}
+.studioMenu span {
+  font-size: 12px;
+}
+@media (max-width: 960px) {
+  .studioMenu span {
+    display: none;
+  }
+}
+.sheet .pickerRow select.formatChoice {
+  width: auto;
+  padding: 4px;
+  border: 0;
+  font-size: 11px;
+  background: transparent;
+}
+.pickerRow input.cssInput {
+  font-size: 12px;
+  width: 155px;
+  text-transform: none;
+}
+.pickerRow {
+  flex-wrap: wrap;
+}
+.sheet a {
+  color: inherit;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 390px) {
+  .pickerRow input.cssInput {
+    width: 120px;
+  }
+}
+.sheet details {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sheet summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .full .zenDock {
+    transition:
+      opacity 0.28s,
+      translate 0.28s;
+  }
+  .full .zenDock.idle:not(:hover):not(:focus-within) {
+    opacity: 0.15;
+    translate: 0 8px;
+  }
+}
+
+.shapeControls button.restoreCount {
+  padding: 0;
+  min-height: 28px;
+  color: #1378eb;
+  background: transparent;
+}
+button.inlineReset {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  min-height: 0;
+  color: #147bf3;
+  border: 0;
+  background: transparent;
+  margin: -3px 0;
+}
+button.inlineReset svg {
+  width: 14px;
+  height: 14px;
+}
+button.inlineReset:disabled {
+  visibility: hidden;
+}
+button.inlineReset:hover,
+button.restoreCount:hover {
+  background: #147bf317;
+  border-radius: 7px;
+}
+.toneCompare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.toneCompare button {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 6px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.toneCompare button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #147bf3;
+}
+.toneCompare canvas {
+  width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .full .zenDock.idle:not(:hover):not(:focus-within) {
+    opacity: 0.15;
+  }
 }

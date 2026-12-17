@@ -1,3 +1,5 @@
+import { finish, tones } from "./finish";
+import type { Extras } from "./model";
 import { drawShapes } from "./shapes";
 import { palettes } from "./palettes";
 export { palettes };
@@ -18,7 +20,11 @@ export const initial = {
   ripple: 0,
   background: -1,
 };
-export type Art = typeof initial;
+export type Art = typeof initial & {
+  fx?: Extras;
+  cycle?: number;
+  transition?: { target: Art; blend: number };
+};
 
 function ambientLight(
   { data, width, height }: ImageData,
@@ -58,13 +64,39 @@ export function paint(
   onLight?: (...colors: string[]) => void,
   resolution = 384,
 ) {
-  const { colors, flow, soft, seed } = art;
-  const rgb = colors.map((hex) =>
-    [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
-  );
+  const { flow, soft, seed } = art;
+  const rgb = tones(art);
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
   const out = canvas.getContext("2d")!;
+  if (art.transition) {
+    const { target, blend } = art.transition;
+    paint(canvas, { ...art, transition: undefined }, w, h, onLight, resolution);
+    if (blend > 0) {
+      const other = document.createElement("canvas");
+      paint(other, target, w, h, undefined, resolution);
+      out.save();
+      out.globalAlpha = blend;
+      out.drawImage(other, 0, 0);
+      out.restore();
+      other.width = other.height = 1;
+    }
+    return;
+  }
+  function composite() {
+    for (const layer of art.fx?.layers ?? []) {
+      if (layer.hidden || !layer.opacity) continue;
+      const c = document.createElement("canvas");
+      paint(c, { ...initial, ...layer }, w, h, undefined, resolution);
+      out.save();
+      out.globalAlpha = layer.opacity / 100;
+      out.globalCompositeOperation = layer.blend;
+      out.drawImage(c, 0, 0);
+      out.restore();
+      c.width = c.height = 1;
+    }
+    finish(out, art);
+  }
   if (art.style >= 8) {
     drawShapes(out, art, rgb, resolution);
     if (onLight) {
@@ -80,7 +112,8 @@ export function paint(
         ambientLight(pixels, true, false),
       );
     }
-    return addNoise(out, w, h, art);
+    addNoise(out, w, h, art);
+    return composite();
   }
   const field = document.createElement("canvas");
   const n = (field.width = field.height = resolution);
@@ -130,6 +163,12 @@ export function paint(
           0.72 * bell(hypot(x - 0.63, y - 0.65), 0.21);
       } else if (art.style === 2 || art.style === 5) {
         for (let m = 0; m < 5; m++) {
+          const node = art.style === 2 ? art.fx?.points?.[m] : undefined;
+          if (node) {
+            const distance = hypot(u + 0.5 - node.x, v + 0.5 - node.y);
+            weights[m] = 0.00001 + node.power * bell(distance, node.r);
+            continue;
+          }
           const phase = m * 1.257 + seed * 0.35;
           const distance = hypot(
             x - 0.5 - 0.4 * cos(phase),
@@ -195,16 +234,17 @@ export function paint(
   ctx.putImageData(data, 0, 0);
   out.drawImage(field, 0, 0, w, h);
   addNoise(out, w, h, art);
+  composite();
 }
-function addNoise(
+export function addNoise(
   out: CanvasRenderingContext2D,
   w: number,
   h: number,
   art: Art,
+  state = 12345,
 ) {
   const { grain } = art;
-  if (!grain) return;
-  let state = 12345;
+  if (!grain) return state;
   function random() {
     state ^= state << 13;
     state ^= state >>> 17;
@@ -247,4 +287,5 @@ function addNoise(
     }
     out.putImageData(strip, 0, top);
   }
+  return state;
 }
